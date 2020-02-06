@@ -47,4 +47,4 @@ The confusion matrix is a 2X2 table that contains 4 outputs provided by the bina
 
 A data set used for performance evaluation is called a **test data set**. It should contain the correct labels and predicted labels.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/cases.png" alt="cases" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/cases.png" alt="cases" width="600"/>
