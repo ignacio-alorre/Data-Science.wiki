@@ -29,7 +29,7 @@ High bias machine learning algorithms:
 
 Normally, as you increase the complexity of your model, you will see a reduction in error due to lower bias in the model. However, this only happens until a particular point. As you continue to make your model more complex, you end up over-fitting your model and hence your model will start suffering from high variance.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/tradeoff.png" alt="tradeoff" width="350"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/tradeoff.png" alt="tradeoff" width="500"/>
 
 **Bias-Variance trade-off**: The goal of any supervised machine learning algorithm is to have low bias and low variance to achieve good prediction performance. Lets see a few scenarios:
 
@@ -43,7 +43,7 @@ There is no escaping the relationship between bias and variance in machine learn
 
 The confusion matrix is a 2X2 table that contains 4 outputs provided by the binary classifier. Various measures, such as error-rate, accuracy, specificity, sensitivity, precision and recall are derived from it. ```Confusion Matrix```
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/confusionMatrix.png" alt="confusionMatrix" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/confusionMatrix.png" alt="confusionMatrix" width="350"/>
 
 A data set used for performance evaluation is called a **test data set**. It should contain the correct labels and predicted labels.
 
