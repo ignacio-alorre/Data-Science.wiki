@@ -29,7 +29,7 @@ High bias machine learning algorithms:
 
 Normally, as you increase the complexity of your model, you will see a reduction in error due to lower bias in the model. However, this only happens until a particular point. As you continue to make your model more complex, you end up over-fitting your model and hence your model will start suffering from high variance.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/tradeoff.png" alt="tradeoff" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/tradeoff.png" alt="tradeoff" width="350"/>
 
 **Bias-Variance trade-off**: The goal of any supervised machine learning algorithm is to have low bias and low variance to achieve good prediction performance. Lets see a few scenarios:
 
