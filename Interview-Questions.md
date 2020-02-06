@@ -39,7 +39,7 @@ Normally, as you increase the complexity of your model, you will see a reduction
 
 There is no escaping the relationship between bias and variance in machine learning. Increasing the bias will decrease the variance. Increasing the variance will decrease bias.
 
-### 4- What is a confusion matrix?
+### 3- What is a confusion matrix?
 
 The confusion matrix is a 2X2 table that contains 4 outputs provided by the binary classifier. Various measures, such as error-rate, accuracy, specificity, sensitivity, precision and recall are derived from it. ```Confusion Matrix```
 
