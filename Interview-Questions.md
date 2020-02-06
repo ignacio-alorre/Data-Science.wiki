@@ -1,4 +1,4 @@
-###1- What is Selection Bias?
+### 1- What is Selection Bias?
 
 Selection bias is a kind of **error** that **occurs when the researcher decides who is going to be studied**. It is usually associated with research where the **selection of participants isn’t random**. It is sometimes referred to as the selection effect. It is the **distortion of statistical analysis**, resulting from the method of collecting samples. If the selection bias is not taken into account, then some conclusions of the study may not be accurate.
 
@@ -12,7 +12,7 @@ The types of selection bias include:
 
 **Attrition**: Attrition bias is a kind of selection bias caused by attrition (loss of participants) discounting trial subjects/tests that did not run to completion.
 
-###2- What is bias-variance trade-off?
+### 2- What is bias-variance trade-off?
 
 **Bias**: Bias is an error introduced in your model due to oversimplification of the machine learning algorithm. It can lead to underfitting. When you train your model at that time model makes simplified assumptions to make the target function easier to understand.
 
