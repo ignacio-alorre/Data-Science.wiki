@@ -48,3 +48,39 @@ The confusion matrix is a 2X2 table that contains 4 outputs provided by the bina
 A data set used for performance evaluation is called a **test data set**. It should contain the correct labels and predicted labels.
 
 <img src="/ignacio-alorre/DataScience/blob/master/_img/inter/cases.png" alt="cases" width="600"/>
+
+A binary classifier predicts all data instances of a test data set as either positive or negative. This produces four outcomes:
+
+1. **True-positive(TP)** — Correct positive prediction
+
+2. **False-positive(FP)** — Incorrect positive prediction
+
+3. **True-negative(TN)** — Correct negative prediction
+
+4. **False-negative(FN)** — Incorrect negative prediction
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/outclass.png" alt="outclass" width="600"/>
+
+**<u>Basic measures derived from the confusion matrix</u>**
+
+1. **Error Rate** = (FP+FN)/(P+N)
+
+2. **Accuracy** = (TP+TN)/(P+N)
+
+3. **Sensitivity** (Recall or True positive rate) = TP/P
+
+4. **Specificity** (True negative rate) = TN/N
+
+5. **Precision** (Positive predicted value) = TP/(TP+FP)
+
+6. **F-Score** (Harmonic mean of precision and recall) = (1+b)(PREC.REC)/(b²PREC+REC) where b is commonly 0.5, 1, 2.
+
+**Confusion Matrix for Multiclass Classifiers**
+
+Let's analyse an example with 9 possible classes. On the vertial axis we have the actual class. On the horizontal axis we have the predicted class. In the diagonal we have the true positives.
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/mcConfMtrx.png" alt="outclass" width="500"/>
+
+Below we have the formulas for: tp = true positive , fp = false positive, fn = false negative , tn = true negative.
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/formConfMtrx.png" alt="outclass" width="500"/>
