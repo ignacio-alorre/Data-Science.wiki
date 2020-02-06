@@ -14,7 +14,7 @@ The types of selection bias include:
 
 ### 2- What is bias-variance trade-off?
 
-**Bias**: Bias is an error introduced in your model due to oversimplification of the machine learning algorithm. It can lead to underfitting. When you train your model at that time model makes simplified assumptions to make the target function easier to understand.
+* **Bias**: Bias is an error introduced in your model **due to oversimplification** of the machine learning algorithm. It can lead to underfitting. When you train your model at that time model makes simplified assumptions to make the target function easier to understand.
 
 Low bias machine learning algorithms — Decision Trees, k-NN and SVM High bias machine learning algorithms — Linear Regression, Logistic Regression
 
