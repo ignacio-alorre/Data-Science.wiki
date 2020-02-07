@@ -87,3 +87,51 @@ For the class 1 above we can now calculate the values for:
 * **fp** = ```6``` -> (1+2+4) samples of classes 2, 3 and 4, but classified as class 1
 * **fn** = ```18``` -> (13+3+1+1) samples of class 1, but classified as classes 2,3,6 and 7
 * **tn** = ```581```-> (55+1+6...+2+26) The sum of all the values in the matrix except those in column 1 and row 1
+
+## STATISTICS INTERVIEW QUESTIONS
+
+### 4- What is the difference between "long" and "wide" format data?
+
+In the **wide-format**, a subject's repeated responses will be in a single row, and each response is in a separate column. In the **long-format** each row is a one-time point per subject. You can recognise data in wide format by the fact that columns generally represent groups.
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/wlformat.png" alt="wlformat" width="500"/>
+
+### 5- What do you understand by the Normal Distribution?
+
+Data is usually distributed in different ways with a bias to the left or to the right or it can all be jumbled up.
+
+However, there are chances that data is distributed around a central value without any bias to the left or right and reaches normal distribution in the form of a bell-shaped curve.
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/norDist.png" alt="norDist" width="500"/>
+
+The random variables are distributed in the form of a symmetrical, bell-shaped curve. Properties of Normal Distribution are as follows:
+
+1. **Unimodal**: one mode
+
+2. **Symmetrical**: left and right halves are mirror images
+
+3. **Bell-shaped**: maximum height (mode) at the mean
+
+4. **Mean, Mode, and Median** are all located in the **center**
+
+5. **Asymptotic**
+
+## 6- What is correlation and covariance in statistics?
+
+
+
+
+=================================================================
+
+=== Dont like much the explanation below===
+**Correlation**: Correlation is considered or described as the best technique for measuring and also for estimating the quantitative relationship between two variables. Correlation measures how strongly two variables are related.
+
+**Covariance**: In covariance two items vary together and it’s a measure that indicates the extent to which two random variables change in cycle. It is a statistical term; it explains the systematic relation between a pair of random variables, wherein changes in one variable reciprocal by a corresponding change in another variable.
+
+
+
+**Sources**
+
+* https://towardsdatascience.com/getting-the-basics-of-correlation-covariance-c8fc110b90b4
+* https://www.edureka.co/blog/interview-questions/data-science-interview-questions/
+* https://acadgild.com/blog/covariance-and-correlation
