@@ -122,6 +122,7 @@ The random variables are distributed in the form of a symmetrical, bell-shaped c
 
 **Correlation** is a normalized version of the **Covariance**. The value of correlation coefficient is always between -1 and 1. It gives us the idea about the degree of the relationship of the two variables. For example:
 
+[More](https://github.com/ignacio-alorre/DataScience/wiki/Covariance-and-Correlation/_edit)
 
 
 
