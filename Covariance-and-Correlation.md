@@ -2,7 +2,7 @@
 
 **Covariance** is a measure for how two variables vary with each other. A covariance of 0 indicates that two variables are totally unrelated. If the covariance is positive, the variables increase in the same direction and if the covariance is negative the variables change in the opposite directions.
 
-**Correlation is a normalized version of the **Covariance**. The value of correlation coefficient is always between -1 and 1. It gives us the idea about the degree of the relationship of the two variables. For example:
+**Correlation** is a normalized version of the **Covariance**. The value of correlation coefficient is always between -1 and 1. It gives us the idea about the degree of the relationship of the two variables. For example:
 
 * Correlation = 1: When ```varA``` doubles its value, ```varB``` doubles its value as well
 * Correlation = 0 : There is not correlation at all between ```varA``` and ```varB```
