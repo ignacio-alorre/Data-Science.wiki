@@ -81,9 +81,9 @@ Let's analyse an example with 9 possible classes. On the vertial axis we have th
 
 <img src="/ignacio-alorre/DataScience/blob/master/_img/inter/mcConfMtrx.png" alt="outclass" width="500"/>
 
-We can now calculate the values for: tp = true positive , fp = false positive, fn = false negative , tn = true negative. For example for the class 1 above, we would have:
+For the class 1 above we can now calculate the values for: 
 
-* tp = **137** -> samples of class 1 and classified as class 1
-* fp = **6** -> (1+2+4) samples of classes 2, 3 and 4, but classified as class 1
-* fn = **18** -> (13+3+1+1) samples of class 1, but classified as classes 2,3,6 and 7
-* tn = **581**-> (55+1+6...+2+26) The sum of all the values in the matrix except those in column 1 and row 1
+* **tp** = ```137``` -> samples of class 1 and classified as class 1
+* **fp** = ```6``` -> (1+2+4) samples of classes 2, 3 and 4, but classified as class 1
+* **fn** = ```18``` -> (13+3+1+1) samples of class 1, but classified as classes 2,3,6 and 7
+* **tn** = ```581```-> (55+1+6...+2+26) The sum of all the values in the matrix except those in column 1 and row 1
