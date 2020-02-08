@@ -124,6 +124,8 @@ The random variables are distributed in the form of a symmetrical, bell-shaped c
 
 [More about this...](https://github.com/ignacio-alorre/DataScience/wiki/Covariance-and-Correlation/_edit)
 
+## 7- What is Curse of Dimensionality?
+**TODO**
 
 
 **Sources**
