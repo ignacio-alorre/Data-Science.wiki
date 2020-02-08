@@ -38,7 +38,47 @@ Principal component analysis is a technique for feature extraction — so it **c
 
 ## How to implement PCA?
 
-**TODO** Look for how to use PCA in python
+Implementation in Python
+
+```python
+# importing required libraries 
+import numpy as np 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+
+# importing or loading the dataset 
+dataset = pd.read_csv('wines.csv') 
+  
+# distributing the dataset into two components X and Y 
+X = dataset.iloc[:, 0:13].values 
+y = dataset.iloc[:, 13].values 
+
+# Splitting the X and Y into the 
+# Training set and Testing set 
+from sklearn.model_selection import train_test_split 
+  
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, random_state = 0) 
+
+# performing preprocessing part 
+from sklearn.preprocessing import StandardScaler 
+sc = StandardScaler() 
+  
+X_train = sc.fit_transform(X_train) 
+X_test = sc.transform(X_test)
+
+# Applying PCA function on training 
+# and testing set of X component 
+from sklearn.decomposition import PCA 
+  
+pca = PCA(n_components = 2) 
+  
+X_train = pca.fit_transform(X_train) 
+X_test = pca.transform(X_test) 
+  
+explained_variance = pca.explained_variance_ratio_
+```
+
+[More detailed...](https://www.geeksforgeeks.org/principal-component-analysis-with-python/)
 
 ## Why does PCA work?
 
@@ -76,5 +116,6 @@ Multi-Dimensional Scaling (MDS)
 **Sources**
 * https://towardsdatascience.com/a-one-stop-shop-for-principal-component-analysis-5582fb7e0a9c
 * https://www.quora.com/When-and-where-do-we-use-PCA
-* https://www.youtube.com/watch?v=HMOI_lkzW08
-* https://www.youtube.com/watch?v=FgakZw6K1QQ
+* https://www.geeksforgeeks.org/principal-component-analysis-with-python/
+* https://www.youtube.com/watch?v=HMOI_lkzW08 (StatQuest)
+* https://www.youtube.com/watch?v=FgakZw6K1QQ (StatQuest)
