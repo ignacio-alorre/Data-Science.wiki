@@ -10,6 +10,7 @@
 
 <img src="/ignacio-alorre/DataScience/blob/master/_img/inter/covcor.png" alt="covcor" width="500"/>
 
+
 ## Why Correlation is useful?
 
 * **1** If two variables are closely correlated, then we can predict one variable from the other
@@ -19,6 +20,7 @@
 * **3** It's used as the foundation for various modelling techniques
 
 * **4** Correlation contributes towards the understanding of causal relationship (if any)
+
 
 ## Types of Correlation
 
@@ -85,3 +87,66 @@ spr_corr = a.apply(lambda col: spearmanr(col, b.iloc[:,0])[0], axis=0)
 
 print('Pearson corr', pr_corr,'\n','spearman corr',spr_corr)
 ```
+
+## Key Differences Between Covariance and Correlation
+
+1. A measure used to indicate the extent to which two random variables change in tandem is known as covariance. A measure used to represent how strongly two random variables are related known as correlation.
+
+2. Covariance is nothing but a measure of correlation. On the contrary, correlation refers to the scaled form of covariance.
+
+3. The value of correlation takes place between -1 and +1. Conversely, the value of covariance lies between -∞ and +∞.
+
+4. Covariance is affected by the change in scale, i.e. if all the value of one variable is multiplied by a constant and all the value of another variable are multiplied, by a similar or different constant, then the covariance is changed. As against this, correlation is not influenced by the change in scale.
+
+5. Correlation is dimensionless, i.e. it is a unit-free measure of the relationship between variables. Unlike covariance, where the value is obtained by the product of the units of the two variables.
+
+
+## Applications of Correlation Analysis in Machine Learning
+
+**<u>In Supervised Learning</u>**
+
+Correlated features will not always worsen your model, but they will not always improve it either. There are three main reasons why you would remove correlated features:
+
+**1- To make the learning algorithm faster**
+
+Due to the curse of dimensionality, less features usually mean high improvement in terms of speed. If speed is not an issue, perhaps don't remove these features right away (see next point)
+
+**2- Decrease harmful bias**
+
+If you have correlated features but they are also correlated to the target, you want to keep them. You can view features as hints to make a good guess, if you have two hints that are essentially the same, but they are good hints, it may be wise to keep them.
+
+Some algorithms like Naive Bayes actually directly benefit from "positive" correlated features. And others like random forest may indirectly benefit from them.
+
+Imagine having 3 features A, B, and C. A and B are highly correlated to the target and to each other, and C isn't at all. If you sample out of the 3 features, you have 2/3 chance to get a "good" feature, whereas if you remove B for instance, this chance drops to 1/2
+
+Of course, if the features that are correlated are not super informative in the first place, the algorithm may not suffer much.
+
+So moral of the story, **removing** these **features might be necessary due to speed**, but remember that **you might make your algorithm worse in the process**. Also, some algorithms like decision trees have feature selection embedded in them.
+
+A good way to deal with this is to use a wrapper method for feature selection. It will remove redundant features only if they do not contribute directly to the performance. If they are useful like in naive bayes, they will be kept. (Though remember that wrapper methods are expensive and may lead to overfitting)
+
+**3- Interpretability of your model**
+
+If your model needs to be interpretable, you might be forced to make it simpler. Make sure to also remember Occam's razor. If your model is not "that much" worse with less features, then you should probably use less features.
+
+
+## Solution **Needs to be developed more**
+
+In the context of machine learning we usually use PCA to reduce the dimension of input patterns. This approach considers removing correlated features by someway (using SVD) and is an unsupervised approach. 
+
+**This should be analyzed in a different post**
+
+
+**Note** Algorithms which are affected by correlation, algorithms which doesn't care
+**Note** Correlation does not imply causation!! => https://towardsdatascience.com/why-correlation-does-not-imply-causation-5b99790df07e [use incog]
+**Note** Missing: When to use Correlation or Covariance => Almost addressed
+
+
+
+**Sources**
+
+* https://www.linkedin.com/pulse/covariance-vs-correlation-kumar-p
+* https://towardsdatascience.com/getting-the-basics-of-correlation-covariance-c8fc110b90b4
+* https://www.edureka.co/blog/interview-questions/data-science-interview-questions/
+* https://acadgild.com/blog/covariance-and-correlation
+* https://datascience.stackexchange.com/q/24452/54534
