@@ -133,7 +133,7 @@ The random variables are distributed in the form of a symmetrical, bell-shaped c
 
 **Confidence Interval** gives us a range of values which is likely to contains the population parameter. The confidence interval is generally preferred, as it tells us how likely this interval is to contain the population parameter. This likeliness or probability is called Confidence Level or Confidence coefficient and represented by ```1 — alpha```, where alpha is the level of significance.
 
-## 9- What is the goal of A/B Testing? 
+### 9- What is the goal of A/B Testing? 
 
 **TODO**
 
@@ -151,6 +151,17 @@ Low ```p-value``` (≤ 0.05) indicates strength against the null hypothesis, whi
 Sensitivity is commonly used to validate the accuracy of a classifier (Logistic, SVM, Random Forest etc.). Sensitivity is nothing but **Predicted True events/ Total events**. True events here are the events which were true and model also predicted them as true.
 
 ```Sensitivity= ( True Positives ) / ( Positives in Actual Dependent Variable )```
+
+### 12- Why is Resampling done?
+
+Resampling is done in any of these cases:
+
+* Estimating the accuracy of sample statistics by using subsets of accessible data or drawing randomly with replacement from a set of data points
+
+* Substituting labels on data points when performing significance tests
+
+* Validating models by using random subsets (bootstrapping, cross-validation)
+
 
 **Sources**
 
