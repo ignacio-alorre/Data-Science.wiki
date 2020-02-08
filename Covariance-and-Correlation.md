@@ -13,13 +13,13 @@
 
 ## Why Correlation is useful?
 
-* **1** If two variables are closely correlated, then we can predict one variable from the other
+**1.** If two variables are closely correlated, then we can predict one variable from the other
 
-* **2** Correlation plays a vital role in locating the important variables on which other variables depend
+**2.** Correlation plays a vital role in locating the important variables on which other variables depend
 
-* **3** It's used as the foundation for various modelling techniques
+**3.** It's used as the foundation for various modelling techniques
 
-* **4** Correlation contributes towards the understanding of causal relationship (if any)
+**4.** Correlation contributes towards the understanding of causal relationship (if any)
 
 
 ## Types of Correlation
