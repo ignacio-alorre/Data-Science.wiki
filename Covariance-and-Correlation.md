@@ -150,3 +150,4 @@ In the context of machine learning we usually use PCA to reduce the dimension of
 * https://www.edureka.co/blog/interview-questions/data-science-interview-questions/
 * https://acadgild.com/blog/covariance-and-correlation
 * https://datascience.stackexchange.com/q/24452/54534
+* https://www.kaggle.com/reisel/how-to-handle-correlated-features
