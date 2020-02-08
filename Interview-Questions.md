@@ -127,6 +127,30 @@ The random variables are distributed in the form of a symmetrical, bell-shaped c
 ## 7- What is Curse of Dimensionality?
 **TODO**
 
+## 8- What is the difference between Point Estimates and Confidence Interval?
+
+**Point Estimation**: Gives us a particular value as an estimate of a population parameter. You can derive Point Estimators for population parameters using ```Method of Moments``` or ```Maximum Likelihood Estimators```
+
+**Confidence Interval** gives us a range of values which is likely to contains the population parameter. The confidence interval is generally preferred, as it tells us how likely this interval is to contain the population parameter. This likeliness or probability is called Confidence Level or Confidence coefficient and represented by ```1 — alpha```, where alpha is the level of significance.
+
+## 9- What is the goal of A/B Testing? 
+
+**TODO**
+
+## 10- What is p-value?
+
+When you perform a hypothesis test in statistics, a ```p-value``` can help you determine the strength of your results. ```p-value``` is a number between 0 and 1. Based on the value it will denote the strength of the results. The claim which is on trial is called the Null Hypothesis.
+
+Low ```p-value``` (≤ 0.05) indicates strength against the null hypothesis, which means we can reject the null Hypothesis. High ```p-value``` (≥ 0.05) indicates strength for the null hypothesis which means we can accept the null Hypothesis. ```p-value``` of 0.05 indicates the Hypothesis could go either way. To put it in another way:
+
+* **High P values**: your data are likely with a true null. 
+* **Low P values**: your data are unlikely with a true null.
+
+## 11- What do you understand by statistical power of sensitivity and how do you calculate it?
+
+Sensitivity is commonly used to validate the accuracy of a classifier (Logistic, SVM, Random Forest etc.). Sensitivity is nothing but **Predicted True events/ Total events**. True events here are the events which were true and model also predicted them as true.
+
+```Sensitivity= ( True Positives ) / ( Positives in Actual Dependent Variable )```
 
 **Sources**
 
