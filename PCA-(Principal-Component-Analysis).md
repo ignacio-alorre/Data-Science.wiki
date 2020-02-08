@@ -1,0 +1,80 @@
+## What is PCA?
+
+Is an unsupervised linear dimensionality reduction algorithm to find a more meaningful basis or coordinate system for our data and works based on covariance matrix to find the strongest features if your samples
+
+When you have so many variables in a dataset you are in danger of overfitting your model to your data. So it is required to collect all the variables and focus only on a few of them which may be the most relevant. By reducing the dimension of your feature space, you have fewer relationships betweem variables to consider and you are less likely to overfit your model.
+
+This process is called **dimensionality reduction**. There are many ways to achieve dimensionality reduction, but most of these techniques fall into one of the two classes:
+
+* Feature Elimination
+* Feature Extraction
+
+**<u>Feature Elimination</u>**
+Consist on reducing the feature space by eliminating features. 
+
+* **Advantages**: Simplicity and maintaining interpretability of your variables.
+* **Disadvantages**: You will gain no information from those variables you've dropped.
+
+**<u>Feature Extraction</u>**
+Say we have 10 independent variables. In feature extraction, we create ten "new" independent variables, where each "new" independent variable is a combination of each of the ten "old" independent variables. However we create these new independent variables in a specific way and order these new variables by how well they predict our dependent variables.
+
+Next step would be to start reducing the dimension of the feature space. We will keep as many of the new independent variables as we want, but we drop the "least important ones". Because we ordered the new variables by how well they predict our dependent variable, so we will know which variable is the most important and the least important. However, since these new independent variables are combinations of our old ones, we are still keeping the most valuable parts of our original 10 variables.
+
+Principal component analysis is a technique for feature extraction — so it **combines** our **input variables** in a specific way, then we can **drop the “least important” variables** while still retaining the most valuable parts of all of the variables! As an added benefit, each of the **“new” variables** after PCA are all **independent of one another**
+
+## When should I use PCA?
+
+* You want to reduce the number of variables, but aren't able to identify variables to completely remove from consideration
+
+* You want to ensure your variables are independent of each other
+
+* It is not a problem for you to make the independent variables less interpretable
+
+* If you want to have a better visualization. When we cannot get a good visualization due to high number of dimensions we use PCA to reduce it into a shadow of 2D or 3D features (or even more but convenient enough for better parallel coordinates or Andrew Curve, e.g. when you transfer 100 features into 10 features you cannot still depict it as 2D or 3D but you can get a much better Andrew Curve)
+
+* To get a different perspective. Maybe you don’t have any of these motivations but you merely need to improve your knowledge on your data. CPA can give you the best linearly independent and different combinations of features so you can use to describe your data differently.
+
+- Seems to be useful for Regression and Classification algorithms
+
+## How to implement PCA?
+
+**TODO** Look for how to use PCA in python
+
+## Why does PCA work?
+
+A technical explanation of what happens in PCA internally
+
+* We are going to calculate a matrix that summarizes how our variables all relate to one another.
+
+* We’ll then break this matrix down into two separate components: **direction** and **magnitude**. We can then understand the “directions” of our data and its “magnitude” (or how “important” each direction is). In the image below we see two directions, the ```green``` and the ```red``` direction. Given how dots are arranged, it is easy to understand why the ```red direction``` looks more important than the ```green direction``` 
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/pca1.png" alt="pca1" width="300"/>
+
+* We will transform our original data to align with these important directions (which are combinations of our original variables). In the image below we have the same exact data, but transformed so that the x-axis and y-axis are now the ```red direction``` and ```green direction```.
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/pca2.png" alt="pca2" width="300"/>
+
+* By identifying which direction is more important we can compress or project our data into a smaller space by dropping the directions that are the "least important"
+
+To Summarize: By projecting our data into a smaller space, we’re reducing the dimensionality of our feature space… but because we’ve transformed our data in these different “directions,” we’ve made sure to keep all original variables in our model!
+
+[More detailed...](https://towardsdatascience.com/a-one-stop-shop-for-principal-component-analysis-5582fb7e0a9c)
+
+
+## Alternatives to PCA
+
+PCA is exactly the same as the SVD but is less efficient and thus nobody should ever use it
+
+https://www.quora.com/How-is-PCA-using-EVD-different-from-PCA-using-SVD [incog]
+
+backward elimination wrapping method
+
+Heatmaps
+t-SNE Plots
+Multi-Dimensional Scaling (MDS)
+
+**Sources**
+* https://towardsdatascience.com/a-one-stop-shop-for-principal-component-analysis-5582fb7e0a9c
+* https://www.quora.com/When-and-where-do-we-use-PCA
+* https://www.youtube.com/watch?v=HMOI_lkzW08
+* https://www.youtube.com/watch?v=FgakZw6K1QQ
