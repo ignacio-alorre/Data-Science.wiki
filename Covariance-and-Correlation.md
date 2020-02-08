@@ -42,19 +42,19 @@ Pearson and Spearman correlation coefficient can take values from -1 to 1.
 
 1. If one variable increases with the other variable at the consistent rate then Pearson coefficient would be 1, which results in a perfect line. In this case Spearman coefficient would also be 1.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case1.png" alt="case1" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case1.png" alt="case1" width="300"/>
 
 2. If one variable increases with the other variable but not with the consistent rate then Pearson coefficient would be positive but less than 1. In this case Spearman coefficient would be still 1.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case2.png" alt="case2" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case2.png" alt="case2" width="300"/>
 
 3. If the relationship is random then both the coefficients would be near 0.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case3.png" alt="case3" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case3.png" alt="case3" width="300"/>
 
 4. If the relationship between the variables is a perfect line but with a decreasing relationship then both the coefficients would be -1.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case4.png" alt="case4" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter/case4.png" alt="case4" width="300"/>
 
 5. If the relationship between two variables is such that one variable decreases when the other increases but not with the consistent rate, then Pearson coefficient would be negative but greater than -1. Spearman coefficient would be -1 in this case.
 
