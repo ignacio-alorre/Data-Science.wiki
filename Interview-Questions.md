@@ -116,7 +116,7 @@ The random variables are distributed in the form of a symmetrical, bell-shaped c
 
 5. **Asymptotic**
 
-## 6- What is correlation and covariance in statistics?
+### 6- What is correlation and covariance in statistics?
 
 **Covariance** is a measure for how two variables vary with each other. A covariance of 0 indicates that two variables are totally unrelated. If the covariance is positive, the variables increase in the same direction and if the covariance is negative the variables change in the opposite directions.
 
@@ -124,10 +124,10 @@ The random variables are distributed in the form of a symmetrical, bell-shaped c
 
 [More detailed...](https://github.com/ignacio-alorre/DataScience/wiki/Covariance-and-Correlation/_edit)
 
-## 7- What is Curse of Dimensionality?
+### 7- What is Curse of Dimensionality?
 **TODO**
 
-## 8- What is the difference between Point Estimates and Confidence Interval?
+### 8- What is the difference between Point Estimates and Confidence Interval?
 
 **Point Estimation**: Gives us a particular value as an estimate of a population parameter. You can derive Point Estimators for population parameters using ```Method of Moments``` or ```Maximum Likelihood Estimators```
 
@@ -137,7 +137,7 @@ The random variables are distributed in the form of a symmetrical, bell-shaped c
 
 **TODO**
 
-## 10- What is p-value?
+### 10- What is p-value?
 
 When you perform a hypothesis test in statistics, a ```p-value``` can help you determine the strength of your results. ```p-value``` is a number between 0 and 1. Based on the value it will denote the strength of the results. The claim which is on trial is called the Null Hypothesis.
 
@@ -146,7 +146,7 @@ Low ```p-value``` (≤ 0.05) indicates strength against the null hypothesis, whi
 * **High P values**: your data are likely with a true null. 
 * **Low P values**: your data are unlikely with a true null.
 
-## 11- What do you understand by statistical power of sensitivity and how do you calculate it?
+### 11- What do you understand by statistical power of sensitivity and how do you calculate it?
 
 Sensitivity is commonly used to validate the accuracy of a classifier (Logistic, SVM, Random Forest etc.). Sensitivity is nothing but **Predicted True events/ Total events**. True events here are the events which were true and model also predicted them as true.
 
