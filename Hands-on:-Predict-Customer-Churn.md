@@ -104,3 +104,17 @@ For this reason it is better to expand a categorical feature into multiple binar
 dummy_cols = ["gender"]
 data = pd.get_dummies(data, columns=dummy_cols)
 ```
+
+**Splitting the dataset**
+
+We need to split the original dataset into two, one for the testing and another one for training. It is quite common to do split the original data set as follow: 80 Training/ 20 Test. It is required also to extract the ```dependent variable```, in this case Churn, into a new dataset. 
+
+```python
+Y = data["Churn"].values
+X = data.drop(labels = ["Churn"],axis = 1)
+
+# Create Train & Test Data
+# Get more information about train_test_split
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_state=101)
+```
