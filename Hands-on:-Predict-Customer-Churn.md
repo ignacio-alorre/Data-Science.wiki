@@ -94,4 +94,13 @@ From the data exploration we can see that the columns MonthlyCharges and TotalCh
 data['TotalCharges'] = pd.to_numeric(data['TotalCharges'])
 ```
 
+**4. Categorical data into numerical data**
 
+Since some algorithms only accept numerical values, it is required to transform categorical data into numerical data. For example a category named gender which contains two values, Male and Female, could be converted into one single category where male was 1 and female was 0. The problem is some algorithms interpret numerical categories as the values would follow an order. For example 0 better than 1, or the other way around.
+
+For this reason it is better to expand a categorical feature into multiple binary categories, one per each possible value for the category. We can use [```get_dummies()```](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.get_dummies.html)
+
+```python
+dummy_cols = ["gender"]
+data = pd.get_dummies(data, columns=dummy_cols)
+```
