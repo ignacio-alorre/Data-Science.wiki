@@ -57,6 +57,41 @@ from pylab import rcParams
 data = pd.read_csv('Telco-Customer-Churn.csv')
 ```
 
+### Exploration and Feature Selection
 
+Having a general overview of a dataset
+
+```python
+data.head(5)
+data.shape
+```
+
+**TODO: add the scripts of the notebook**
+
+## Data Preparation and Feature Engineering
+
+Some recommended steps to take for this particular case:
+
+**1. Dropping irrelevant data**
+
+There may be data in the data set which is not needed to improve our results. This irrelevant features can be identify by logic thinking or by creating a correlation matrix. In this data set we have the customerID for example, as it does not influence our predicted outcome, we drop the column as follows:
+
+```python
+data.drop(['customerID'], axis=1, inplace=True)
+```
+
+**2. Missing Values**
+
+The missing values can be identified by the ".isnull()" function in pandas. After identifying the null values it depends on each case if it makes sense to fill the missing value with the mean, median or mode. In case you have plenty of data you can drop the row completely.
+
+Actually in this data set there are no missing values.
+
+**3. Converting Numerical Features From Object**
+
+From the data exploration we can see that the columns MonthlyCharges and TotalCharges are numbers, but actually in the object format. Since most of the machine learning models can only work with actual numeric data it is required to transform the type of these fields.
+
+```python
+data['TotalCharges'] = pd.to_numeric(data['TotalCharges'])
+```
 
 
