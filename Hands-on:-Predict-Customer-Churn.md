@@ -118,3 +118,13 @@ X = data.drop(labels = ["Churn"],axis = 1)
 from sklearn.model_selection import train_test_split
 X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_state=101)
 ```
+
+## Logistic Regression & Model training
+
+Steps to follow:
+
+* 1. Import the model we want to use from sci-kit learn
+* 2. Making an instance of the Model
+* 3. Training the model on the training data set and storing the information learned from the data
+
+
