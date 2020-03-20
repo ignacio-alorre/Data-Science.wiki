@@ -121,10 +121,115 @@ X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_
 
 ## Logistic Regression & Model training
 
-Steps to follow:
+### Importing and Training the model from sklearn
+
+We are going to train a ```Logistic Regression``` model to predict if a customer churn or not. Steps:
 
 * 1. Import the model we want to use from sci-kit learn
 * 2. Making an instance of the Model
 * 3. Training the model on the training data set and storing the information learned from the data
 
+```python
+# Training the model
+from sklearn.linear_model import LogisticRegression
+model = LogisticRegression()
+result = model.fit(X_train, y_train)
+```
 
+### Using the test set for Predicting Churn and Evaluating the results
+
+```python
+# Start predicting if a customer will churn or not
+from sklearn import metrics
+prediction_test = model.predict(X_test)
+
+# Print the prediction accuracy
+print (metrics.accuracy_score(y_test, prediction_test))
+```
+
+### Check which Independent Variable influence our predicted outcome the most
+
+We set the coefficients in our model to zero and look at the weights of each variable.
+
+```python
+# To get the weights of all the variables
+weights = pd.Series(model.coef_[0], index=X.columns.values)
+weights.sort_values(ascending = False)
+```
+
+Results
+
+```
+tenure_1                 2.233138
+tenure_2                 1.395510
+tenure_4                 1.246493
+tenure_5                 1.045980
+MonthlyCharges_106.1     1.020464
+MonthlyCharges_85.35     1.013992
+tenure_3                 0.990220
+tenure_12                0.987464
+TotalCharges_740.3       0.977890
+MonthlyCharges_45.3      0.969148
+customerID_6323-AYBRX    0.956978
+TotalCharges_1099.6      0.956978
+MonthlyCharges_55.15     0.954565
+customerID_7359-SSBJK    0.951324
+TotalCharges_4481.0      0.951324
+MonthlyCharges_80.3      0.947923
+MonthlyCharges_74.4      0.944366
+customerID_3400-ESFUW    0.939001
+TotalCharges_3046.4      0.939001
+MonthlyCharges_57.55     0.939001
+MonthlyCharges_70.0      0.922641
+TotalCharges_6440.25     0.920769
+customerID_8580-QVLOC    0.920769
+MonthlyCharges_93.85     0.906746
+TotalCharges_930.45      0.900263
+customerID_3705-PSNGL    0.900263
+TotalCharges_1052.35     0.892786
+customerID_0607-DAAHE    0.892786
+customerID_7951-QKZPL    0.889818
+MonthlyCharges_24.1      0.883568
+                           ...   
+MonthlyCharges_95.3     -0.691855
+MonthlyCharges_95.4     -0.698625
+customerID_4912-PIGUY   -0.699351
+customerID_1628-BIZYP   -0.701539
+MonthlyCharges_24.7     -0.703267
+MonthlyCharges_83.25    -0.710036
+MonthlyCharges_90.35    -0.710749
+MonthlyCharges_104.45   -0.716864
+MonthlyCharges_74.45    -0.717846
+MonthlyCharges_94.75    -0.723675
+TotalCharges_151.75     -0.732359
+TotalCharges_44.75      -0.734302
+MonthlyCharges_19.2     -0.738676
+MonthlyCharges_104.35   -0.749451
+MonthlyCharges_49.8     -0.759175
+tenure_71               -0.763779
+MonthlyCharges_29.9     -0.774813
+TotalCharges_44.0       -0.785193
+MonthlyCharges_44.8     -0.786014
+MonthlyCharges_44.0     -0.836972
+MonthlyCharges_20.45    -0.842305
+tenure_44               -0.885332
+MonthlyCharges_70.05    -0.901964
+TotalCharges_74.3       -0.934498
+Contract_Two year       -0.971765
+MonthlyCharges_70.35    -0.982087
+tenure_63               -1.050472
+MonthlyCharges_90.7     -1.136493
+tenure_60               -1.142776
+tenure_72               -1.262724
+```
+
+It can be observed that some variables have a positive relation to our predicted variable and some have a negative relation. 
+
+**A positive value** has a positive impact on our predicted variable. The positive relation to churn means that **having this feature** also **increases the probability of a customer to churn**. On the other hand **negative relation to the predicted variable**, which means that **customers** with this type of contract are **very unlikely to churn**
+
+
+
+
+**Sources**
+
+* https://towardsdatascience.com/hands-on-predict-customer-churn-5c2a42806266
