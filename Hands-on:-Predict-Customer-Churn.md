@@ -1,8 +1,30 @@
 ## Introduction
 
+According to the authors of “Leading on the Edge of Chaos”, a 2% increase in customer retention (or decreasing churn) is equivalent to 10% reduction in costs. Additionally as per the White House Office of Consumer Affairs, it is 6–7 times more expensive to acquire a new customer than to retain an old one.
+
+One approach is the use of simple statistics model for retroactive churn management. With this method you can list high-propensity churners and addressing their needs through special services. However, this special treatment for churning customers is not a sustainable process and it is better a holistic churn management strategy that takes into account risk, the level and cost of retention intervention for different customer segments which is more systemic and continuous
+
+
+
+==========================================================================
+
+Found better article about the topic, read it and consolidate
+
+==========================================================================
+
+## Introduction
+
 ### What is Churn?
 
 Churn quantifies the number of customers who have unsubscribe or cancelled their service contract. The main goal is to identify those customers with the intention to leave the company in the near future.
+
+According to the authors of "Leading on the Edge of Chaos", reducing customer churn by 5% can increase profits 25-125%.
+
+### Churn Analysis
+
+Customer churn analysis refers to the customer attrition rate in a company. This analysis helps identifying the cause of the churn and implement effective strategies for retention.
+
+
 
 ### How will we predict Customer Churn?
 
@@ -232,4 +254,5 @@ It can be observed that some variables have a positive relation to our predicted
 
 **Sources**
 
+* https://towardsdatascience.com/machine-learning-powered-churn-analysis-for-modern-day-business-leaders-ad2177e1cb0d
 * https://towardsdatascience.com/hands-on-predict-customer-churn-5c2a42806266
