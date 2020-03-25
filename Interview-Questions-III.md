@@ -80,14 +80,14 @@ More about this in (‘How to Evaluate Your Machine Learning Model with Python C
 
 * **Recall** attempts to answer “What proportion of actual positives was identified correctly?”
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/recall.png" alt="recall" width="800"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/recall.png" alt="recall" width="500"/>
 
 
 * **Precision** attempts to answer “What proportion of positive identifications was actually correct?”
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/precission.png" alt="precission" width="800"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/precission.png" alt="precission" width="500"/><br>
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/recallprecs.png" alt="recallprecs" width="800"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/recallprecs.png" alt="recallprecs" width="500"/>
 **Sources**
 
 * https://towardsdatascience.com/over-100-data-scientist-interview-questions-and-answers-c5a66186769a
