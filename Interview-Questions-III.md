@@ -26,7 +26,7 @@ There are a number of ways to handle unbalanced binary classification (assuming 
 
 ### What is the difference between a box plot and a histogram?
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/histBox.png" alt="histBox" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/histBox.png" alt="histBox" width="800"/>
 
 While boxplots and histograms are visualizations used to show the distribution of the data, they communicate information differently.
 
