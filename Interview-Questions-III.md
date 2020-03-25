@@ -34,7 +34,7 @@ While boxplots and histograms are visualizations used to show the distribution o
 
 * **Boxplots** communicate different aspects of the distribution of data. While you can’t see the shape of the distribution through a box plot, you can gather other information like the quartiles, the range, and outliers. Boxplots are especially useful when you want to compare multiple charts at the same time because they take up less space than histograms.
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/boxplot.png" alt="boxplot" width="500"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/boxplot.png" alt="boxplot" width="800"/>
 
 
 
