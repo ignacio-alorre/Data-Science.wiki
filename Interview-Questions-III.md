@@ -88,6 +88,111 @@ More about this in (‘How to Evaluate Your Machine Learning Model with Python C
 <img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/precission.png" alt="precission" width="500"/><br>
 
 <img src="/ignacio-alorre/DataScience/blob/master/_img/inter3/recallprecs.png" alt="recallprecs" width="500"/>
+
+
+### Explain what a false positive and a false negative are. Why is it important these from each other? Provide examples when false positives are more important than false negatives, false negatives are more important than false positives and when these two types of errors are equally important
+
+A **false positive** is an incorrect identification of the presence of a condition when it’s absent.
+
+A **false negative** is an incorrect identification of the absence of a condition when it’s actually present.
+
+An example of when false negatives are more important than false positives is when screening for cancer. It’s much worse to say that someone doesn’t have cancer when they do, instead of saying that someone does and later realizing that they don’t.
+
+This is a subjective argument, but false positives can be worse than false negatives from a psychological point of view. For example, a false positive for winning the lottery could be a worse outcome than a false negative because people normally don’t expect to win the lottery anyways.
+
+### What is the difference between supervised learning and unsupervised learning? Give concrete examples [TODO]
+
+### Assume you need to generate a predictive model using multiple regression. Explain how you intend to validate this model
+
+There are two main ways that you can do this:
+
+**A) Adjusted R-squared.**
+
+R Squared is a measurement that tells you to what extent the proportion of variance in the dependent variable is explained by the variance in the independent variables. In simpler terms, while the coefficients estimate trends, R-squared represents the scatter around the line of best fit.
+
+However, every additional independent variable added to a model always increases the R-squared value — therefore, a model with several independent variables may seem to be a better fit even if it isn’t. This is where adjusted R² comes in. The adjusted R² compensates for each additional independent variable and only increases if each given variable improves the model above what is possible by probability. This is important since we are creating a multiple regression model.
+
+**B) Cross-Validation**
+
+A method common to most people is cross-validation, splitting the data into two sets: training and testing data. See the answer to the first question for more on this.
+
+### When would you use random forests Vs SVM and why?
+
+There are a couple of reasons why a random forest is a better choice of model than a support vector machine:
+
+* Random forests allow you to determine the feature importance. SVM’s can’t do this.
+* Random forests are much quicker and simpler to build than an SVM.
+* For multi-class classification problems, SVMs require a one-vs-rest method, which is less scalable and more memory intensive.
+
+### Why is dimension reduction important?
+
+Dimensionality reduction is the process of reducing the number of features in a dataset. This is important mainly in the case when you want to reduce variance in your model (overfitting).
+
+Four advantages of dimensionality reduction (see here):
+
+* It reduces the processing time and storage space required
+* Removal of multi-collinearity improves the interpretation of the parameters of the machine learning model
+* It becomes easier to visualize the data when reduced to very low dimensions such as 2D or 3D
+* It avoids the curse of dimensionality
+
+### What is principal component analysis? Explain the sort of problems you would use PCA for.
+
+In its simplest sense, PCA involves project higher dimensional data (eg. 3 dimensions) to a smaller space (eg. 2 dimensions). This results in a lower dimension of data, (2 dimensions instead of 3 dimensions) while keeping all original variables in the model.
+
+PCA is commonly used for compression purposes, to reduce required memory and to speed up the algorithm, as well as for visualization purposes, making it easier to summarize data.
+
+###  Why is Naive Bayes so bad? How would you improve a spam detection algorithm that uses naive Bayes?
+
+One major drawback of Naive Bayes is that it holds a strong assumption in that the features are assumed to be uncorrelated with one another, which typically is never the case.
+
+One way to improve such an algorithm that uses Naive Bayes is by decorrelating the features so that the assumption holds true.
+
+### What are the drawbacks of a linear model?
+
+There are a couple of drawbacks of a linear model:
+
+* A linear model holds some strong assumptions that may not be true in application. It assumes a linear relationship, multivariate normality, no or little multicollinearity, no auto-correlation, and homoscedasticity
+* A linear model can’t be used for discrete or binary outcomes.
+* You can’t vary the model flexibility of a linear model.
+
+### Do you think 50 small decision trees are better than a large one? Why?
+
+Another way of asking this question is “Is a random forest a better model than a decision tree?” And the answer is yes because a random forest is an ensemble method that takes many weak decision trees to make a strong learner. Random forests are more accurate, more robust, and less prone to overfitting.
+
+### Why is mean square error a bad measure of model performance? What would you suggest instead?
+
+Mean Squared Error (MSE) gives a relatively high weight to large errors — therefore, MSE tends to put too much emphasis on large deviations. A more robust alternative is MAE (mean absolute deviation).
+
+###  What are the assumptions required for linear regression? What if some of these assumptions are violated?
+
+The assumptions are as follows:
+
+* The sample data used to fit the model is representative of the population
+* The relationship between X and the mean of Y is linear
+* The variance of the residual is the same for any value of X (homoscedasticity)
+* Observations are independent of each other
+* For any value of X, Y is normally distributed.
+
+Extreme violations of these assumptions will make the results redundant. Small violations of these assumptions will result in a greater bias or variance of the estimate.
+
+### What is collinearity and what to do with it? How to remove multicollinearity?
+
+Multicollinearity exists when an independent variable is highly correlated with another independent variable in a multiple regression equation. This can be problematic because it undermines the statistical significance of an independent variable.
+
+You could use the Variance Inflation Factors (VIF) to determine if there is any multicollinearity between independent variables — a standard benchmark is that if the VIF is greater than 5 then multicollinearity exists.
+
+### How to check if the regression model fits the data well?
+
+There are a couple of metrics that you can use:
+
+* **R-squared/Adjusted R-squared**: Relative measure of fit. This was explained in a previous answer
+
+* **F1 Score**: Evaluates the null hypothesis that all regression coefficients are equal to zero vs the alternative hypothesis that at least one doesn’t equal zero
+
+* **RMSE**: Absolute measure of fit.
+
+### What is a decision tree? [To Continue]
+
 **Sources**
 
 * https://towardsdatascience.com/over-100-data-scientist-interview-questions-and-answers-c5a66186769a
