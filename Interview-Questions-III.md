@@ -196,7 +196,3 @@ There are a couple of metrics that you can use:
 **Sources**
 
 * https://towardsdatascience.com/over-100-data-scientist-interview-questions-and-answers-c5a66186769a
-
-Another option:
-
-* https://www.edureka.co/blog/interview-questions/data-science-interview-questions/ 
