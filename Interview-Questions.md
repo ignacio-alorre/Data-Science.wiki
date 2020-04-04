@@ -168,3 +168,20 @@ Resampling is done in any of these cases:
 * https://towardsdatascience.com/getting-the-basics-of-correlation-covariance-c8fc110b90b4
 * https://www.edureka.co/blog/interview-questions/data-science-interview-questions/
 * https://acadgild.com/blog/covariance-and-correlation
+
+///////////////
+
+To continue:
+
+* https://www.edureka.co/blog/interview-questions/data-science-interview-questions/ 
+* https://www.quora.com/What-is-resampling-in-machine-learning
+
+// Here things of resampling...
+* https://towardsdatascience.com/how-good-is-your-model-intro-to-resampling-methods-2831e832042a
+* https://www.geeksforgeeks.org/introduction-to-resampling-methods/
+*https://towardsdatascience.com/data-science-simplified-part-12-resampling-methods-e029db77fa9c
+
+An IDE: Data Science Studio:
+
+* https://doc.dataiku.com/dss/2.0/
+
