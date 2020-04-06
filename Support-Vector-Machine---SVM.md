@@ -69,7 +69,7 @@ print('\n' + 'Unique Labels contained in this data are '
      + str(np.unique(y)))
 ```
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/svm/svm5.png" alt="svm5" width="800"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/svm/svm5.png" alt="svm5" width="500"/>
 
 * **3-** In the next step we split the data into training_set and test_set using the ```train_test_split()``` function.
 
@@ -108,7 +108,7 @@ print('The first five rows after standardisation look like this:\n')
 print(pd.DataFrame(X_train_standard, columns=iris_dataframe.columns).head())
 ```
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/svm/svm7.png" alt="svm7" width="800"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/svm/svm7.png" alt="svm7" width="500"/>
 
 * **6-** Implementing the SVM model. We will make use of the SVC function provided by sklearn library. In this instance, we will select our kernel as 'rbf'
 
