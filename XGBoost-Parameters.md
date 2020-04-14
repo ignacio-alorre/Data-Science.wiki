@@ -7,23 +7,6 @@ Before running XGBoost, we must set three types of parameters: general parameter
 * **Learning task parameters** decide on the learning scenario. For example, regression tasks may use different parameters with ranking tasks.
 
 
-=============================================
-General Parameters
-
-Parameters for Tree Booster
-
-Additional parameters for gpu_hist tree method
-
-Additional parameters for Dart Booster (booster=dart)
-
-Parameters for Linear Booster (booster=gblinear)
-
-Parameters for Tweedie Regression (objective=reg:tweedie)
-
-Learning Task Parameters
-
-Command Line Parameters
-=========================================
 
 ### General Parameters
 
@@ -107,39 +90,39 @@ Command Line Parameters
 
   * colsample_bytree is the subsample ratio of columns when constructing each tree. Subsampling occurs once for every tree constructed.
 
-colsample_bylevel is the subsample ratio of columns for each level. Subsampling occurs once for every new depth level reached in a tree. Columns are subsampled from the set of columns chosen for the current tree.
+  * colsample_bylevel is the subsample ratio of columns for each level. Subsampling occurs once for every new depth level reached in a tree. Columns are subsampled from the set of columns chosen for the current tree.
 
-colsample_bynode is the subsample ratio of columns for each node (split). Subsampling occurs once every time a new split is evaluated. Columns are subsampled from the set of columns chosen for the current level.
+  * colsample_bynode is the subsample ratio of columns for each node (split). Subsampling occurs once every time a new split is evaluated. Columns are subsampled from the set of columns chosen for the current level.
 
-colsample_by* parameters work cumulatively. For instance, the combination {'colsample_bytree':0.5, 'colsample_bylevel':0.5, 'colsample_bynode':0.5} with 64 features will leave 8 features to choose from at each split.
+  * colsample_by* parameters work cumulatively. For instance, the combination {'colsample_bytree':0.5, 'colsample_bylevel':0.5, 'colsample_bynode':0.5} with 64 features will leave 8 features to choose from at each split.
 
-lambda [default=1, alias: reg_lambda]
+* **lambda** *[default=1, alias: reg_lambda]*
 
-L2 regularization term on weights. Increasing this value will make model more conservative.
+  * L2 regularization term on weights. Increasing this value will make model more conservative.
 
-alpha [default=0, alias: reg_alpha]
+* **alpha** *[default=0, alias: reg_alpha]*
 
-L1 regularization term on weights. Increasing this value will make model more conservative.
+  * L1 regularization term on weights. Increasing this value will make model more conservative.
 
-tree_method string [default= auto]
+* **tree_method** *string [default= auto]*
 
-The tree construction algorithm used in XGBoost. See description in the reference paper.
+  * The tree construction algorithm used in XGBoost. See description in the reference paper.
 
-XGBoost supports approx, hist and gpu_hist for distributed training. Experimental support for external memory is available for approx and gpu_hist.
+  * XGBoost supports approx, hist and gpu_hist for distributed training. Experimental support for external memory is available for approx and gpu_hist.
 
-Choices: auto, exact, approx, hist, gpu_hist, this is a combination of commonly used updaters. For other updaters like refresh, set the parameter updater directly.
+  * Choices: auto, exact, approx, hist, gpu_hist, this is a combination of commonly used updaters. For other updaters like refresh, set the parameter updater directly.
 
-auto: Use heuristic to choose the fastest method.
+    *auto: Use heuristic to choose the fastest method.
 
-For small dataset, exact greedy (exact) will be used.
+      *F or small dataset, exact greedy (exact) will be used.
 
-For larger dataset, approximate algorithm (approx) will be chosen. It’s recommended to try hist and gpu_hist for higher performance with large dataset. (gpu_hist)has support for external memory.
+      * For larger dataset, approximate algorithm (approx) will be chosen. It’s recommended to try hist and gpu_hist for higher performance with large dataset. (gpu_hist)has support for external memory.
 
-Because old behavior is always use exact greedy in single machine, user will get a message when approximate algorithm is chosen to notify this choice.
+      * Because old behavior is always use exact greedy in single machine, user will get a message when approximate algorithm is chosen to notify this choice.
 
-exact: Exact greedy algorithm. Enumerates all split candidates.
+    * exact: Exact greedy algorithm. Enumerates all split candidates.
 
-approx: Approximate greedy algorithm using quantile sketch and gradient histogram.
+    * approx: Approximate greedy algorithm using quantile sketch and gradient histogram.
 
 hist: Faster histogram optimized approximate greedy algorithm.
 
