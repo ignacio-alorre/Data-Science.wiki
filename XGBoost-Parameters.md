@@ -8,7 +8,7 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
 * **Command line parameters** relate to behavior of CLI version of XGBoost.
 
-## General Parameters
+## 1- General Parameters
 
 * **booster** *[default= gbtree ]*
   * Which booster to use. Can be *gbtree*, *gblinear* or *dart*; gbtree and dart use tree based models while gblinear uses linear functions.
@@ -36,7 +36,7 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
   * Feature dimension used in boosting, set to maximum dimension of the feature
 
-## Booster Parameters
+## 2- Booster Parameters
 
 ### Parameters for Tree Booster
 
@@ -343,7 +343,7 @@ preds = bst.predict(dtest, ntree_limit=num_round)
   * Set closer to 1 to shift towards a Poisson distribution.
 
 
-## Learning Task Parameters
+## 3- Learning Task Parameters
 
 Specify the learning task and the corresponding learning objective. The objective options are below:
 
@@ -437,7 +437,7 @@ Specify the learning task and the corresponding learning objective. The objectiv
 
   * Random number seed. This parameter is ignored in R package, use set.seed() instead.
 
-## Command Line Parameters
+## 4- Command Line Parameters
 
 The following parameters are only used in the console version of XGBoost
 
