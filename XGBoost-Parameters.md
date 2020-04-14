@@ -112,9 +112,9 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
   * Choices: auto, exact, approx, hist, gpu_hist, this is a combination of commonly used updaters. For other updaters like refresh, set the parameter updater directly.
 
-    *auto: Use heuristic to choose the fastest method.
+    * auto: Use heuristic to choose the fastest method.
 
-      *F or small dataset, exact greedy (exact) will be used.
+      * F or small dataset, exact greedy (exact) will be used.
 
       * For larger dataset, approximate algorithm (approx) will be chosen. It’s recommended to try hist and gpu_hist for higher performance with large dataset. (gpu_hist)has support for external memory.
 
