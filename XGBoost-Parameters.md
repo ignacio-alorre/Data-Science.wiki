@@ -8,7 +8,7 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
 
 
-### General Parameters
+## General Parameters
 
 * **booster** *[default= gbtree ]*
   * Which booster to use. Can be gbtree, gblinear or dart; gbtree and dart use tree based models while gblinear uses linear functions.
@@ -114,7 +114,7 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
     * auto: Use heuristic to choose the fastest method.
 
-      * F or small dataset, exact greedy (exact) will be used.
+      * For small dataset, exact greedy (exact) will be used.
 
       * For larger dataset, approximate algorithm (approx) will be chosen. It’s recommended to try hist and gpu_hist for higher performance with large dataset. (gpu_hist)has support for external memory.
 
@@ -124,116 +124,119 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
     * approx: Approximate greedy algorithm using quantile sketch and gradient histogram.
 
-hist: Faster histogram optimized approximate greedy algorithm.
+    * hist: Faster histogram optimized approximate greedy algorithm.
 
-gpu_hist: GPU implementation of hist algorithm.
+    * gpu_hist: GPU implementation of hist algorithm.
 
-sketch_eps [default=0.03]
+*  **sketch_eps** *[default=0.03]*
 
-Only used for tree_method=approx.
+    * Only used for tree_method=approx.
 
-This roughly translates into O(1 / sketch_eps) number of bins. Compared to directly select number of bins, this comes with theoretical guarantee with sketch accuracy.
+    * This roughly translates into O(1 / sketch_eps) number of bins. Compared to directly select number of bins, this comes with theoretical guarantee with sketch accuracy.
 
-Usually user does not have to tune this. But consider setting to a lower number for more accurate enumeration of split candidates.
+    * Usually user does not have to tune this. But consider setting to a lower number for more accurate enumeration of split candidates.
 
-range: (0, 1)
+    * range: (0, 1)
 
-scale_pos_weight [default=1]
+* **scale_pos_weight** *[default=1]*
 
-Control the balance of positive and negative weights, useful for unbalanced classes. A typical value to consider: sum(negative instances) / sum(positive instances). See Parameters Tuning for more discussion. Also, see Higgs Kaggle competition demo for examples: R, py1, py2, py3.
+  * Control the balance of positive and negative weights, useful for unbalanced classes. A typical value to consider: sum(negative instances) / sum(positive instances). See Parameters Tuning for more discussion. Also, see Higgs Kaggle competition demo for examples: R, py1, py2, py3.
 
-updater [default= grow_colmaker,prune]
+* **updater** *[default= grow_colmaker,prune]*
 
-A comma separated string defining the sequence of tree updaters to run, providing a modular way to construct and to modify the trees. This is an advanced parameter that is usually set automatically, depending on some other parameters. However, it could be also set explicitly by a user. The following updaters exist:
+  * A comma separated string defining the sequence of tree updaters to run, providing a modular way to construct and to modify the trees. This is an advanced parameter that is usually set automatically, depending on some other parameters. However, it could be also set explicitly by a user. The following updaters exist:
 
-grow_colmaker: non-distributed column-based construction of trees.
+    * grow_colmaker: non-distributed column-based construction of trees.
 
-grow_histmaker: distributed tree construction with row-based data splitting based on global proposal of histogram counting.
+    * grow_histmaker: distributed tree construction with row-based data splitting based on global proposal of histogram counting.
 
-grow_local_histmaker: based on local histogram counting.
+    * grow_local_histmaker: based on local histogram counting.
 
-grow_skmaker: uses the approximate sketching algorithm.
+    * grow_skmaker: uses the approximate sketching algorithm.
 
-grow_quantile_histmaker: Grow tree using quantized histogram.
+    * grow_quantile_histmaker: Grow tree using quantized histogram.
 
-grow_gpu_hist: Grow tree with GPU.
+    * grow_gpu_hist: Grow tree with GPU.
 
-sync: synchronizes trees in all distributed nodes.
+    * sync: synchronizes trees in all distributed nodes.
 
-refresh: refreshes tree’s statistics and/or leaf values based on the current data. Note that no random subsampling of data rows is performed.
+    * refresh: refreshes tree’s statistics and/or leaf values based on the current data. Note that no random subsampling of data rows is performed.
 
-prune: prunes the splits where loss < min_split_loss (or gamma).
+    * prune: prunes the splits where loss < min_split_loss (or gamma).
 
-In a distributed setting, the implicit updater sequence value would be adjusted to grow_histmaker,prune by default, and you can set tree_method as hist to use grow_histmaker.
+  * In a distributed setting, the implicit updater sequence value would be adjusted to grow_histmaker,prune by default, and you can set tree_method as hist to use grow_histmaker.
 
-refresh_leaf [default=1]
+* **refresh_leaf** *[default=1]*
 
-This is a parameter of the refresh updater. When this flag is 1, tree leafs as well as tree nodes’ stats are updated. When it is 0, only node stats are updated.
+  * This is a parameter of the refresh updater. When this flag is 1, tree leafs as well as tree nodes’ stats are updated. When it is 0, only node stats are updated.
 
-process_type [default= default]
+* **process_type** *[default= default]*
 
-A type of boosting process to run.
+  * A type of boosting process to run.
 
-Choices: default, update
+  * Choices: default, update
 
-default: The normal boosting process which creates new trees.
+    * default: The normal boosting process which creates new trees.
 
-update: Starts from an existing model and only updates its trees. In each boosting iteration, a tree from the initial model is taken, a specified sequence of updaters is run for that tree, and a modified tree is added to the new model. The new model would have either the same or smaller number of trees, depending on the number of boosting iteratons performed. Currently, the following built-in updaters could be meaningfully used with this process type: refresh, prune. With process_type=update, one cannot use updaters that create new trees.
+    * update: Starts from an existing model and only updates its trees. In each boosting iteration, a tree from the initial model is taken, a specified sequence of updaters is run for that tree, and a modified tree is added to the new model. The new model would have either the same or smaller number of trees, depending on the number of boosting iteratons performed. Currently, the following built-in updaters could be meaningfully used with this process type: refresh, prune. With process_type=update, one cannot use updaters that create new trees.
 
-grow_policy [default= depthwise]
+* **grow_policy** *[default= depthwise]*
 
-Controls a way new nodes are added to the tree.
+  * Controls a way new nodes are added to the tree.
 
-Currently supported only if tree_method is set to hist.
+  * Currently supported only if tree_method is set to hist.
 
-Choices: depthwise, lossguide
+  * Choices: depthwise, lossguide
 
-depthwise: split at nodes closest to the root.
+    * depthwise: split at nodes closest to the root.
 
-lossguide: split at nodes with highest loss change.
+    * lossguide: split at nodes with highest loss change.
 
-max_leaves [default=0]
+* **max_leaves** *[default=0]*
 
-Maximum number of nodes to be added. Only relevant when grow_policy=lossguide is set.
+  * Maximum number of nodes to be added. Only relevant when grow_policy=lossguide is set.
 
-max_bin, [default=256]
+* **max_bin** *[default=256]*
 
-Only used if tree_method is set to hist.
+  * Only used if tree_method is set to hist.
 
-Maximum number of discrete bins to bucket continuous features.
+  * Maximum number of discrete bins to bucket continuous features.
 
-Increasing this number improves the optimality of splits at the cost of higher computation time.
+  * Increasing this number improves the optimality of splits at the cost of higher computation time.
 
-predictor, [default=``auto``]
+* **predictor** *[default=``auto``]*
 
-The type of predictor algorithm to use. Provides the same results but allows the use of GPU or CPU.
+  * The type of predictor algorithm to use. Provides the same results but allows the use of GPU or CPU.
 
-auto: Configure predictor based on heuristics.
+    * auto: Configure predictor based on heuristics.
 
-cpu_predictor: Multicore CPU prediction algorithm.
+    * cpu_predictor: Multicore CPU prediction algorithm.
 
-gpu_predictor: Prediction using GPU. Used when tree_method is gpu_hist. When predictor is set to default value auto, the gpu_hist tree method is able to provide GPU based prediction without copying training data to GPU memory. If gpu_predictor is explicitly specified, then all data is copied into GPU, only recommended for performing prediction tasks.
+    * gpu_predictor: Prediction using GPU. Used when tree_method is gpu_hist. When predictor is set to default value auto, the gpu_hist tree method is able to provide GPU based prediction without copying training data to GPU memory. If gpu_predictor is explicitly specified, then all data is copied into GPU, only recommended for performing prediction tasks.
 
-num_parallel_tree, [default=1] - Number of parallel trees constructed during each iteration. This option is used to support boosted random forest.
+  * num_parallel_tree, [default=1] - Number of parallel trees constructed during each iteration. This option is used to support boosted random forest.
 
-monotone_constraints
+  * monotone_constraints
 
-Constraint of variable monotonicity. See tutorial for more information.
+    * Constraint of variable monotonicity. See tutorial for more information.
 
-interaction_constraints
+* interaction_constraints
 
-Constraints for interaction representing permitted interactions. The constraints must be specified in the form of a nest list, e.g. [[0, 1], [2, 3, 4]], where each inner list is a group of indices of features that are allowed to interact with each other. See tutorial for more information
+  * Constraints for interaction representing permitted interactions. The constraints must be specified in the form of a nest list, e.g. [[0, 1], [2, 3, 4]], where each inner list is a group of indices of features that are allowed to interact with each other. See tutorial for more information
 
-Additional parameters for gpu_hist tree method
-single_precision_histogram, [default=``false``]
+### Additional parameters for gpu_hist tree method
 
-Use single precision to build histograms. See document for GPU support for more details.
+* **single_precision_histogram** *[default=``false``]*
 
-deterministic_histogram, [default=``true``]
+  * Use single precision to build histograms. See document for GPU support for more details.
 
-Build histogram on GPU deterministically. Histogram building is not deterministic due to the non-associative aspect of floating point summation. We employ a pre-rounding routine to mitigate the issue, which may lead to slightly lower accuracy. Set to false to disable it.
+* **deterministic_histogram** *[default=``true``]*
 
-Additional parameters for Dart Booster (booster=dart)
+  * Build histogram on GPU deterministically. Histogram building is not deterministic due to the non-associative aspect of floating point summation. We employ a pre-rounding routine to mitigate the issue, which may lead to slightly lower accuracy. Set to false to disable it.
+
+### Additional parameters for Dart Booster (booster=dart)
+
+=======================
 Note
 
 Using predict() with DART booster
@@ -241,257 +244,257 @@ Using predict() with DART booster
 If the booster object is DART type, predict() will perform dropouts, i.e. only some of the trees will be evaluated. This will produce incorrect results if data is not the training data. To obtain correct results on test sets, set ntree_limit to a nonzero value, e.g.
 
 preds = bst.predict(dtest, ntree_limit=num_round)
-sample_type [default= uniform]
+=====================
 
-Type of sampling algorithm.
+* **sample_type** [default= uniform]
 
-uniform: dropped trees are selected uniformly.
+  * Type of sampling algorithm.
 
-weighted: dropped trees are selected in proportion to weight.
+    * uniform: dropped trees are selected uniformly.
 
-normalize_type [default= tree]
+    * weighted: dropped trees are selected in proportion to weight.
 
-Type of normalization algorithm.
+* **normalize_type** *[default= tree]*
 
-tree: new trees have the same weight of each of dropped trees.
+  * Type of normalization algorithm.
 
-Weight of new trees are 1 / (k + learning_rate).
+    * tree: new trees have the same weight of each of dropped trees.
 
-Dropped trees are scaled by a factor of k / (k + learning_rate).
+      * Weight of new trees are 1 / (k + learning_rate).
 
-forest: new trees have the same weight of sum of dropped trees (forest).
+      * Dropped trees are scaled by a factor of k / (k + learning_rate).
 
-Weight of new trees are 1 / (1 + learning_rate).
+    * forest: new trees have the same weight of sum of dropped trees (forest).
 
-Dropped trees are scaled by a factor of 1 / (1 + learning_rate).
+      * Weight of new trees are 1 / (1 + learning_rate).
 
-rate_drop [default=0.0]
+      * Dropped trees are scaled by a factor of 1 / (1 + learning_rate).
 
-Dropout rate (a fraction of previous trees to drop during the dropout).
+* **rate_drop** *[default=0.0]*
 
-range: [0.0, 1.0]
+  * Dropout rate (a fraction of previous trees to drop during the dropout).
 
-one_drop [default=0]
+  * range: [0.0, 1.0]
 
-When this flag is enabled, at least one tree is always dropped during the dropout (allows Binomial-plus-one or epsilon-dropout from the original DART paper).
+* **one_drop** *[default=0]*
 
-skip_drop [default=0.0]
+  * When this flag is enabled, at least one tree is always dropped during the dropout (allows Binomial-plus-one or epsilon-dropout from the original DART paper).
 
-Probability of skipping the dropout procedure during a boosting iteration.
+* **skip_drop** *[default=0.0]*
 
-If a dropout is skipped, new trees are added in the same manner as gbtree.
+  * Probability of skipping the dropout procedure during a boosting iteration.
 
-Note that non-zero skip_drop has higher priority than rate_drop or one_drop.
+    * If a dropout is skipped, new trees are added in the same manner as gbtree.
 
-range: [0.0, 1.0]
+    * Note that non-zero skip_drop has higher priority than rate_drop or one_drop.
 
-Parameters for Linear Booster (booster=gblinear)
-lambda [default=0, alias: reg_lambda]
+  * range: [0.0, 1.0]
 
-L2 regularization term on weights. Increasing this value will make model more conservative. Normalised to number of training examples.
+### Parameters for Linear Booster (booster=gblinear)
 
-alpha [default=0, alias: reg_alpha]
+* **lambda** *[default=0, alias: reg_lambda]*
 
-L1 regularization term on weights. Increasing this value will make model more conservative. Normalised to number of training examples.
+  * L2 regularization term on weights. Increasing this value will make model more conservative. Normalised to number of training examples.
 
-updater [default= shotgun]
+* **alpha** *[default=0, alias: reg_alpha]*
 
-Choice of algorithm to fit linear model
+  * L1 regularization term on weights. Increasing this value will make model more conservative. Normalised to number of training examples.
 
-shotgun: Parallel coordinate descent algorithm based on shotgun algorithm. Uses ‘hogwild’ parallelism and therefore produces a nondeterministic solution on each run.
+* **updater** *[default= shotgun]*
 
-coord_descent: Ordinary coordinate descent algorithm. Also multithreaded but still produces a deterministic solution.
+  * Choice of algorithm to fit linear model
 
-feature_selector [default= cyclic]
+    * shotgun: Parallel coordinate descent algorithm based on shotgun algorithm. Uses ‘hogwild’ parallelism and therefore produces a nondeterministic solution on each run.
 
-Feature selection and ordering method
+    * coord_descent: Ordinary coordinate descent algorithm. Also multithreaded but still produces a deterministic solution.
 
-cyclic: Deterministic selection by cycling through features one at a time.
+* **feature_selector** *[default= cyclic]*
 
-shuffle: Similar to cyclic but with random feature shuffling prior to each update.
+  * Feature selection and ordering method
 
-random: A random (with replacement) coordinate selector.
+    * cyclic: Deterministic selection by cycling through features one at a time.
 
-greedy: Select coordinate with the greatest gradient magnitude. It has O(num_feature^2) complexity. It is fully deterministic. It allows restricting the selection to top_k features per group with the largest magnitude of univariate weight change, by setting the top_k parameter. Doing so would reduce the complexity to O(num_feature*top_k).
+    * shuffle: Similar to cyclic but with random feature shuffling prior to each update.
 
-thrifty: Thrifty, approximately-greedy feature selector. Prior to cyclic updates, reorders features in descending magnitude of their univariate weight changes. This operation is multithreaded and is a linear complexity approximation of the quadratic greedy selection. It allows restricting the selection to top_k features per group with the largest magnitude of univariate weight change, by setting the top_k parameter.
+    * random: A random (with replacement) coordinate selector.
 
-top_k [default=0]
+    * greedy: Select coordinate with the greatest gradient magnitude. It has O(num_feature^2) complexity. It is fully deterministic. It allows restricting the selection to top_k features per group with the largest magnitude of univariate weight change, by setting the top_k parameter. Doing so would reduce the complexity to O(num_feature*top_k).
 
-The number of top features to select in greedy and thrifty feature selector. The value of 0 means using all the features.
+    * thrifty: Thrifty, approximately-greedy feature selector. Prior to cyclic updates, reorders features in descending magnitude of their univariate weight changes. This operation is multithreaded and is a linear complexity approximation of the quadratic greedy selection. It allows restricting the selection to top_k features per group with the largest magnitude of univariate weight change, by setting the top_k parameter.
 
-Parameters for Tweedie Regression (objective=reg:tweedie)
-tweedie_variance_power [default=1.5]
+* **top_k** *[default=0]*
 
-Parameter that controls the variance of the Tweedie distribution var(y) ~ E(y)^tweedie_variance_power
+  * The number of top features to select in greedy and thrifty feature selector. The value of 0 means using all the features.
 
-range: (1,2)
 
-Set closer to 2 to shift towards a gamma distribution
+### Parameters for Tweedie Regression (objective=reg:tweedie)
 
-Set closer to 1 to shift towards a Poisson distribution.
+* **tweedie_variance_power** *[default=1.5]*
 
-Learning Task Parameters
+  * Parameter that controls the variance of the Tweedie distribution var(y) ~ E(y)^tweedie_variance_power
+
+  * range: (1,2)
+
+  * Set closer to 2 to shift towards a gamma distribution
+
+  * Set closer to 1 to shift towards a Poisson distribution.
+
+
+### Learning Task Parameters
+
 Specify the learning task and the corresponding learning objective. The objective options are below:
 
-objective [default=reg:squarederror]
+* **objective** *[default=reg:squarederror]*
 
-reg:squarederror: regression with squared loss.
+  * reg:squarederror: regression with squared loss.
 
-reg:squaredlogerror: regression with squared log loss 12[log(pred+1)−log(label+1)]2. All input labels are required to be greater than -1. Also, see metric rmsle for possible issue with this objective.
+  * reg:squaredlogerror: regression with squared log loss 12[log(pred+1)−log(label+1)]2. All input labels are required to be greater than -1. Also, see metric rmsle for possible issue with this objective.
 
-reg:logistic: logistic regression
+  * reg:logistic: logistic regression
 
-binary:logistic: logistic regression for binary classification, output probability
+  * binary:logistic: logistic regression for binary classification, output probability
 
-binary:logitraw: logistic regression for binary classification, output score before logistic transformation
+  * binary:logitraw: logistic regression for binary classification, output score before logistic transformation
 
-binary:hinge: hinge loss for binary classification. This makes predictions of 0 or 1, rather than producing probabilities.
+  * binary:hinge: hinge loss for binary classification. This makes predictions of 0 or 1, rather than producing probabilities.
 
-count:poisson –poisson regression for count data, output mean of poisson distribution
+  * count:poisson– poisson regression for count data, output mean of poisson distribution
 
-max_delta_step is set to 0.7 by default in poisson regression (used to safeguard optimization)
+    * max_delta_step is set to 0.7 by default in poisson regression (used to safeguard optimization)
 
-survival:cox: Cox regression for right censored survival time data (negative values are considered right censored). Note that predictions are returned on the hazard ratio scale (i.e., as HR = exp(marginal_prediction) in the proportional hazard function h(t) = h0(t) * HR).
+  * survival:cox: Cox regression for right censored survival time data (negative values are considered right censored). Note that predictions are returned on the hazard ratio scale (i.e., as HR = exp(marginal_prediction) in the proportional hazard function h(t) = h0(t) * HR).
 
-multi:softmax: set XGBoost to do multiclass classification using the softmax objective, you also need to set num_class(number of classes)
+  * multi:softmax: set XGBoost to do multiclass classification using the softmax objective, you also need to set num_class(number of classes)
 
-multi:softprob: same as softmax, but output a vector of ndata * nclass, which can be further reshaped to ndata * nclass matrix. The result contains predicted probability of each data point belonging to each class.
+  * multi:softprob: same as softmax, but output a vector of ndata * nclass, which can be further reshaped to ndata * nclass matrix. The result contains predicted probability of each data point belonging to each class.
 
-rank:pairwise: Use LambdaMART to perform pairwise ranking where the pairwise loss is minimized
+  * rank:pairwise: Use LambdaMART to perform pairwise ranking where the pairwise loss is minimized
 
-rank:ndcg: Use LambdaMART to perform list-wise ranking where Normalized Discounted Cumulative Gain (NDCG) is maximized
+  * rank:ndcg: Use LambdaMART to perform list-wise ranking where Normalized Discounted Cumulative Gain (NDCG) is maximized
 
-rank:map: Use LambdaMART to perform list-wise ranking where Mean Average Precision (MAP) is maximized
+  * rank:map: Use LambdaMART to perform list-wise ranking where Mean Average Precision (MAP) is maximized
 
-reg:gamma: gamma regression with log-link. Output is a mean of gamma distribution. It might be useful, e.g., for modeling insurance claims severity, or for any outcome that might be gamma-distributed.
+  * reg:gamma: gamma regression with log-link. Output is a mean of gamma distribution. It might be useful, e.g., for modeling insurance claims severity, or for any outcome that might be gamma-distributed.
 
-reg:tweedie: Tweedie regression with log-link. It might be useful, e.g., for modeling total loss in insurance, or for any outcome that might be Tweedie-distributed.
+  * reg:tweedie: Tweedie regression with log-link. It might be useful, e.g., for modeling total loss in insurance, or for any outcome that might be Tweedie-distributed.
 
-base_score [default=0.5]
+* **base_score** *[default=0.5]*
 
-The initial prediction score of all instances, global bias
+  * The initial prediction score of all instances, global bias
 
-For sufficient number of iterations, changing this value will not have too much effect.
+  * For sufficient number of iterations, changing this value will not have too much effect.
 
-eval_metric [default according to objective]
+* **eval_metric** *[default according to objective]*
 
-Evaluation metrics for validation data, a default metric will be assigned according to objective (rmse for regression, and error for classification, mean average precision for ranking)
+  * Evaluation metrics for validation data, a default metric will be assigned according to objective (rmse for regression, and error for classification, mean average precision for ranking)
 
-User can add multiple evaluation metrics. Python users: remember to pass the metrics in as list of parameters pairs instead of map, so that latter eval_metric won’t override previous one
+  * User can add multiple evaluation metrics. Python users: remember to pass the metrics in as list of parameters pairs instead of map, so that latter eval_metric won’t override previous one
 
-The choices are listed below:
+  * The choices are listed below:
 
-rmse: root mean square error
+    * rmse: root mean square error
 
-rmsle: root mean square log error: 1N[log(pred+1)−log(label+1)]2−−−−−−−−−−−−−−−−−−−−−−−−−−√. Default metric of reg:squaredlogerror objective. This metric reduces errors generated by outliers in dataset. But because log function is employed, rmsle might output nan when prediction value is less than -1. See reg:squaredlogerror for other requirements.
+    * rmsle: root mean square log error: sqrt(1/N[log(pred+1)−log(label+1)]^2). Default metric of reg:squaredlogerror objective. This metric reduces errors generated by outliers in dataset. But because log function is employed, rmsle might output nan when prediction value is less than -1. See reg:squaredlogerror for other requirements.
 
-mae: mean absolute error
+    * mae: mean absolute error
 
-logloss: negative log-likelihood
+    * logloss: negative log-likelihood
 
-error: Binary classification error rate. It is calculated as #(wrong cases)/#(all cases). For the predictions, the evaluation will regard the instances with prediction value larger than 0.5 as positive instances, and the others as negative instances.
+    * error: Binary classification error rate. It is calculated as #(wrong cases)/#(all cases). For the predictions, the evaluation will regard the instances with prediction value larger than 0.5 as positive instances, and the others as negative instances.
 
-error@t: a different than 0.5 binary classification threshold value could be specified by providing a numerical value through ‘t’.
+    * error@t: a different than 0.5 binary classification threshold value could be specified by providing a numerical value through ‘t’.
 
-merror: Multiclass classification error rate. It is calculated as #(wrong cases)/#(all cases).
+    * merror: Multiclass classification error rate. It is calculated as #(wrong cases)/#(all cases).
 
-mlogloss: Multiclass logloss.
+    * mlogloss: Multiclass logloss.
 
-auc: Area under the curve
+    * auc: Area under the curve
 
-aucpr: Area under the PR curve
+    * aucpr: Area under the PR curve
 
-ndcg: Normalized Discounted Cumulative Gain
+    * ndcg: Normalized Discounted Cumulative Gain
 
-map: Mean Average Precision
+    * map: Mean Average Precision
 
-ndcg@n, map@n: ‘n’ can be assigned as an integer to cut off the top positions in the lists for evaluation.
+    * ndcg@n, map@n: ‘n’ can be assigned as an integer to cut off the top positions in the lists for evaluation.
 
-ndcg-, map-, ndcg@n-, map@n-: In XGBoost, NDCG and MAP will evaluate the score of a list without any positive samples as 1. By adding “-” in the evaluation metric XGBoost will evaluate these score as 0 to be consistent under some conditions.
+    * ndcg-, map-, ndcg@n-, map@n-: In XGBoost, NDCG and MAP will evaluate the score of a list without any positive samples as 1. By adding “-” in the evaluation metric XGBoost will evaluate these score as 0 to be consistent under some conditions.
 
-poisson-nloglik: negative log-likelihood for Poisson regression
+    * poisson-nloglik: negative log-likelihood for Poisson regression
 
-gamma-nloglik: negative log-likelihood for gamma regression
+    * gamma-nloglik: negative log-likelihood for gamma regression
 
-cox-nloglik: negative partial log-likelihood for Cox proportional hazards regression
+    * cox-nloglik: negative partial log-likelihood for Cox proportional hazards regression
 
-gamma-deviance: residual deviance for gamma regression
+    * gamma-deviance: residual deviance for gamma regression
 
-tweedie-nloglik: negative log-likelihood for Tweedie regression (at a specified value of the tweedie_variance_power parameter)
+    * tweedie-nloglik: negative log-likelihood for Tweedie regression (at a specified value of the tweedie_variance_power parameter)
 
-seed [default=0]
+* **seed** *[default=0]*
 
-Random number seed. This parameter is ignored in R package, use set.seed() instead.
+  * Random number seed. This parameter is ignored in R package, use set.seed() instead.
 
-Command Line Parameters
+### Command Line Parameters
+
 The following parameters are only used in the console version of XGBoost
 
-num_round
+* **num_round**
 
-The number of rounds for boosting
+  * The number of rounds for boosting
 
-data
+* **data**
 
-The path of training data
+  * The path of training data
 
-test:data
+* **test:data**
 
-The path of test data to do prediction
+  * The path of test data to do prediction
 
-save_period [default=0]
+* **save_period** *[default=0]*
 
-The period to save the model. Setting save_period=10 means that for every 10 rounds XGBoost will save the model. Setting it to 0 means not saving any model during the training.
+  * The period to save the model. Setting save_period=10 means that for every 10 rounds XGBoost will save the model. Setting it to 0 means not saving any model during the training.
 
-task [default= train] options: train, pred, eval, dump
+* **task** *[default= train] options: train, pred, eval, dump*
 
-train: training using data
+  * train: training using data
 
-pred: making prediction for test:data
+  * pred: making prediction for test:data
 
-eval: for evaluating statistics specified by eval[name]=filename
+  * eval: for evaluating statistics specified by eval[name]=filename
 
-dump: for dump the learned model into text format
+  * dump: for dump the learned model into text format
 
-model_in [default=NULL]
+* **model_in** *[default=NULL]*
 
-Path to input model, needed for test, eval, dump tasks. If it is specified in training, XGBoost will continue training from the input model.
+  * Path to input model, needed for test, eval, dump tasks. If it is specified in training, XGBoost will continue training from the input model.
 
-model_out [default=NULL]
+* **model_out** *[default=NULL]*
 
-Path to output model after training finishes. If not specified, XGBoost will output files with such names as 0003.model where 0003 is number of boosting rounds.
+  * Path to output model after training finishes. If not specified, XGBoost will output files with such names as 0003.model where 0003 is number of boosting rounds.
 
-model_dir [default= models/]
+* **model_dir** *[default= models/]*
 
-The output directory of the saved models during training
+  * The output directory of the saved models during training
 
-fmap
+* **fmap**
 
-Feature map, used for dumping model
+  * Feature map, used for dumping model
 
-dump_format [default= text] options: text, json
+* **dump_format** *[default= text] options: text, json*
 
-Format of model dump file
+  * Format of model dump file
 
-name_dump [default= dump.txt]
+* **name_dump** *[default= dump.txt]*
 
-Name of model dump file
+  * Name of model dump file
 
-name_pred [default= pred.txt]
+* **name_pred** *[default= pred.txt]*
 
-Name of prediction file, used in pred mode
+  * Name of prediction file, used in pred mode
 
-pred_margin [default=0]
+* **pred_margin** *[default=0]*
 
-Predict margin instead of transformed probability
-
-
-
-
-
-
-
-
+  * Predict margin instead of transformed probability
 
 
 
@@ -499,3 +502,4 @@ Predict margin instead of transformed probability
 **Source**
 
 * https://xgboost.readthedocs.io/en/latest/parameter.html
+* https://homes.cs.washington.edu/~tqchen/pdf/BoostedTree.pdf
