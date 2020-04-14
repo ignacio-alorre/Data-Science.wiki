@@ -2,17 +2,12 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
 * **General parameters** relate to which booster we are using to do boosting, commonly tree or linear model
 
-Booster parameters depend on which booster you have chosen
+* **Booster parameters** depend on which booster you have chosen
 
-Learning task parameters decide on the learning scenario. For example, regression tasks may use different parameters with ranking tasks.
+* **Learning task parameters** decide on the learning scenario. For example, regression tasks may use different parameters with ranking tasks.
 
 
-Note
-
-Parameters in R package
-
-In R-package, you can use . (dot) to replace underscore in the parameters, for example, you can use max.depth to indicate max_depth. The underscore parameters are also valid in R.
-
+=============================================
 General Parameters
 
 Parameters for Tree Booster
@@ -28,11 +23,12 @@ Parameters for Tweedie Regression (objective=reg:tweedie)
 Learning Task Parameters
 
 Command Line Parameters
+=========================================
 
-General Parameters
-booster [default= gbtree ]
+### General Parameters
 
-Which booster to use. Can be gbtree, gblinear or dart; gbtree and dart use tree based models while gblinear uses linear functions.
+* **booster [default= gbtree ]**
+  * Which booster to use. Can be gbtree, gblinear or dart; gbtree and dart use tree based models while gblinear uses linear functions.
 
 verbosity [default=1]
 
