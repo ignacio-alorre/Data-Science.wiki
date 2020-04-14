@@ -6,7 +6,7 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
 * **Learning task parameters** decide on the learning scenario. For example, regression tasks may use different parameters with ranking tasks.
 
-
+* **Command line parameters** relate to behavior of CLI version of XGBoost.
 
 ## General Parameters
 
@@ -35,6 +35,8 @@ Before running XGBoost, we must set three types of parameters: general parameter
 * **num_feature** *[set automatically by XGBoost, no need to be set by user]*
 
   * Feature dimension used in boosting, set to maximum dimension of the feature
+
+## Booster Parameters
 
 ### Parameters for Tree Booster
 
@@ -227,7 +229,7 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
   * Constraints for interaction representing permitted interactions. The constraints must be specified in the form of a nest list, e.g. [[0, 1], [2, 3, 4]], where each inner list is a group of indices of features that are allowed to interact with each other. See tutorial for more information
 
-### Additional parameters for gpu_hist tree method
+**<u>Additional parameters for gpu_hist tree method</u>**
 
 * **single_precision_histogram** *[default=``false``]*
 
@@ -239,15 +241,13 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
 ### Additional parameters for Dart Booster (booster=dart)
 
-=======================
-Note
-
+```
 Using predict() with DART booster
 
 If the booster object is DART type, predict() will perform dropouts, i.e. only some of the trees will be evaluated. This will produce incorrect results if data is not the training data. To obtain correct results on test sets, set ntree_limit to a nonzero value, e.g.
 
 preds = bst.predict(dtest, ntree_limit=num_round)
-=====================
+```
 
 * **sample_type** [default= uniform]
 
@@ -330,7 +330,7 @@ preds = bst.predict(dtest, ntree_limit=num_round)
   * The number of top features to select in greedy and thrifty feature selector. The value of 0 means using all the features.
 
 
-### Parameters for Tweedie Regression (objective=reg:tweedie)
+**<u>Parameters for Tweedie Regression (objective=reg:tweedie)</u>**
 
 * **tweedie_variance_power** *[default=1.5]*
 
@@ -343,7 +343,7 @@ preds = bst.predict(dtest, ntree_limit=num_round)
   * Set closer to 1 to shift towards a Poisson distribution.
 
 
-### Learning Task Parameters
+## Learning Task Parameters
 
 Specify the learning task and the corresponding learning objective. The objective options are below:
 
@@ -437,7 +437,7 @@ Specify the learning task and the corresponding learning objective. The objectiv
 
   * Random number seed. This parameter is ignored in R package, use set.seed() instead.
 
-### Command Line Parameters
+## Command Line Parameters
 
 The following parameters are only used in the console version of XGBoost
 
