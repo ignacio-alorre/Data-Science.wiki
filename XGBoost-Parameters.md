@@ -27,85 +27,85 @@ Command Line Parameters
 
 ### General Parameters
 
-* **booster [default= gbtree ]**
+* **booster** *[default= gbtree ]*
   * Which booster to use. Can be gbtree, gblinear or dart; gbtree and dart use tree based models while gblinear uses linear functions.
 
-verbosity [default=1]
+* **verbosity** *[default=1]*
+  * Verbosity of printing messages. Valid values are 0 (silent), 1 (warning), 2 (info), 3 (debug). Sometimes XGBoost tries to change configurations based on heuristics, which is displayed as warning message. If there’s unexpected behaviour, please try to increase value of verbosity.
 
-Verbosity of printing messages. Valid values are 0 (silent), 1 (warning), 2 (info), 3 (debug). Sometimes XGBoost tries to change configurations based on heuristics, which is displayed as warning message. If there’s unexpected behaviour, please try to increase value of verbosity.
+* **validate_parameters** *[default to false, except for Python interface]*
 
-validate_parameters [default to false, except for Python interface]
+  * When set to True, XGBoost will perform validation of input parameters to check whether a parameter is used or not. The feature is still experimental. It’s expected to have some false positives, especially when used with Scikit-Learn interface.
 
-When set to True, XGBoost will perform validation of input parameters to check whether a parameter is used or not. The feature is still experimental. It’s expected to have some false positives, especially when used with Scikit-Learn interface.
+* **nthread** *[default to maximum number of threads available if not set]*
 
-nthread [default to maximum number of threads available if not set]
+  * Number of parallel threads used to run XGBoost
 
-Number of parallel threads used to run XGBoost
+* **disable_default_eval_metric** *[default=0]*
 
-disable_default_eval_metric [default=0]
+  * Flag to disable default metric. Set to >0 to disable.
 
-Flag to disable default metric. Set to >0 to disable.
+* **num_pbuffer** *[set automatically by XGBoost, no need to be set by user]*
 
-num_pbuffer [set automatically by XGBoost, no need to be set by user]
+  * Size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step.
 
-Size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step.
+* **num_feature** *[set automatically by XGBoost, no need to be set by user]*
 
-num_feature [set automatically by XGBoost, no need to be set by user]
+  * Feature dimension used in boosting, set to maximum dimension of the feature
 
-Feature dimension used in boosting, set to maximum dimension of the feature
+### Parameters for Tree Booster
 
-Parameters for Tree Booster
-eta [default=0.3, alias: learning_rate]
+* **eta** *[default=0.3, alias: learning_rate]*
 
-Step size shrinkage used in update to prevents overfitting. After each boosting step, we can directly get the weights of new features, and eta shrinks the feature weights to make the boosting process more conservative.
+  * Step size shrinkage used in update to prevents overfitting. After each boosting step, we can directly get the weights of new features, and eta shrinks the feature weights to make the boosting process more conservative.
 
-range: [0,1]
+  * range: [0,1]
 
-gamma [default=0, alias: min_split_loss]
+* **gamma** *[default=0, alias: min_split_loss]*
 
-Minimum loss reduction required to make a further partition on a leaf node of the tree. The larger gamma is, the more conservative the algorithm will be.
+  * Minimum loss reduction required to make a further partition on a leaf node of the tree. The larger gamma is, the more conservative the algorithm will be.
 
-range: [0,∞]
+  * range: [0,∞]
 
-max_depth [default=6]
+* **max_depth** *[default=6]*
 
-Maximum depth of a tree. Increasing this value will make the model more complex and more likely to overfit. 0 is only accepted in lossguided growing policy when tree_method is set as hist and it indicates no limit on depth. Beware that XGBoost aggressively consumes memory when training a deep tree.
+  * Maximum depth of a tree. Increasing this value will make the model more complex and more likely to overfit. 0 is only accepted in lossguided growing policy when tree_method is set as hist and it indicates no limit on depth. Beware that XGBoost aggressively consumes memory when training a deep tree.
 
-range: [0,∞] (0 is only accepted in lossguided growing policy when tree_method is set as hist)
+  * range: [0,∞] (0 is only accepted in lossguided growing policy when tree_method is set as hist)
 
-min_child_weight [default=1]
+* **min_child_weight** *[default=1]*
 
-Minimum sum of instance weight (hessian) needed in a child. If the tree partition step results in a leaf node with the sum of instance weight less than min_child_weight, then the building process will give up further partitioning. In linear regression task, this simply corresponds to minimum number of instances needed to be in each node. The larger min_child_weight is, the more conservative the algorithm will be.
+  * Minimum sum of instance weight (hessian) needed in a child. If the tree partition step results in a leaf node with the sum of instance weight less than min_child_weight, then the building process will give up further partitioning. In linear regression task, this simply corresponds to minimum number of instances needed to be in each node. The larger min_child_weight is, the more conservative the algorithm will be.
 
-range: [0,∞]
+  * range: [0,∞]
 
-max_delta_step [default=0]
+* **max_delta_step** *[default=0]*
 
-Maximum delta step we allow each leaf output to be. If the value is set to 0, it means there is no constraint. If it is set to a positive value, it can help making the update step more conservative. Usually this parameter is not needed, but it might help in logistic regression when class is extremely imbalanced. Set it to value of 1-10 might help control the update.
+  * Maximum delta step we allow each leaf output to be. If the value is set to 0, it means there is no constraint. If it is set to a positive value, it can help making the update step more conservative. Usually this parameter is not needed, but it might help in logistic regression when class is extremely imbalanced. Set it to value of 1-10 might help control the update.
 
-range: [0,∞]
+  * range: [0,∞]
 
-subsample [default=1]
+* **subsample** *[default=1]*
 
-Subsample ratio of the training instances. Setting it to 0.5 means that XGBoost would randomly sample half of the training data prior to growing trees. and this will prevent overfitting. Subsampling will occur once in every boosting iteration.
+  * Subsample ratio of the training instances. Setting it to 0.5 means that XGBoost would randomly sample half of the training data prior to growing trees. and this will prevent overfitting. Subsampling will occur once in every boosting iteration.
 
-range: (0,1]
+  * range: (0,1]
 
-sampling_method [default= uniform]
+* **sampling_method** *[default= uniform]*
 
-The method to use to sample the training instances.
+  * The method to use to sample the training instances.
 
-uniform: each training instance has an equal probability of being selected. Typically set subsample >= 0.5 for good results.
+  * uniform: each training instance has an equal probability of being selected. Typically set subsample >= 0.5 for good results.
 
-gradient_based: the selection probability for each training instance is proportional to the regularized absolute value of gradients (more specifically, g2+λh2−−−−−−−√). subsample may be set to as low as 0.1 without loss of model accuracy. Note that this sampling method is only supported when tree_method is set to gpu_hist; other tree methods only support uniform sampling.
+  * gradient_based: the selection probability for each training instance is proportional to the regularized absolute value of gradients (more specifically, g2+λh2−−−−−−−√). subsample may be set to as low as 0.1 without loss of model accuracy. Note that this sampling method is only supported when tree_method is set to gpu_hist; other tree methods only support uniform sampling.
 
-colsample_bytree, colsample_bylevel, colsample_bynode [default=1]
+* **colsample_bytree, colsample_bylevel, colsample_bynode** *[default=1]*
 
-This is a family of parameters for subsampling of columns.
+  * This is a family of parameters for subsampling of columns.
 
-All colsample_by* parameters have a range of (0, 1], the default value of 1, and specify the fraction of columns to be subsampled.
+  * All colsample_by* parameters have a range of (0, 1], the default value of 1, and specify the fraction of columns to be subsampled.
 
-colsample_bytree is the subsample ratio of columns when constructing each tree. Subsampling occurs once for every tree constructed.
+  * colsample_bytree is the subsample ratio of columns when constructing each tree. Subsampling occurs once for every tree constructed.
 
 colsample_bylevel is the subsample ratio of columns for each level. Subsampling occurs once for every new depth level reached in a tree. Columns are subsampled from the set of columns chosen for the current tree.
 
