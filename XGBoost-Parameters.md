@@ -88,9 +88,9 @@ Before running XGBoost, we must set three types of parameters: general parameter
 
   * This is a family of parameters for subsampling of columns.
 
-  * ** All colsample_by* ** parameters have a range of (0, 1], the default value of 1, and specify the fraction of columns to be subsampled.
+  * **All colsample_by...** parameters have a range of (0, 1], the default value of 1, and specify the fraction of columns to be subsampled.
 
-  * ** colsample_by* ** parameters work cumulatively. For instance, the combination {'colsample_bytree':0.5, 'colsample_bylevel':0.5, 'colsample_bynode':0.5} with 64 features will leave 8 features to choose from at each split.
+  * **colsample_by...** parameters work cumulatively. For instance, the combination {'colsample_bytree':0.5, 'colsample_bylevel':0.5, 'colsample_bynode':0.5} with 64 features will leave 8 features to choose from at each split.
 
   * **colsample_bytree** is the subsample ratio of columns when constructing each tree. Subsampling occurs once for every tree constructed.
 
