@@ -51,14 +51,17 @@ Fit all the factors, interactions and covariates of interest. Note the residual 
 Inspect the parameter estimates using *summary*. Remove the least significant terms first, using *update-*, starting with the highest order interactions
 
 **<u>3- If the deletion causes an insignificant increase in deviance</u>**
+
 Leave that term out of the model<br>
 Inspect the parameter values again<br>
 Remove the least significant term remaining<br>
 
 **<u>4- If the deletion causes a significant increase in deviance</u>**
+
 Put the term back in the model using update + . These are the statistically significant terms as assessed by deletion from the maximal model
 
 **<u>5- Keep removing terms from the model</u>**
+
 Repeat steps 3 or 4 until the model contains nothing but significant terms<br> 
 This is the minimal adequate model<br>
 If none of the parameters is significant, then the minimal adequate model is the null model
