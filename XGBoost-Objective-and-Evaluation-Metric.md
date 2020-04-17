@@ -44,3 +44,46 @@ xgb.train({'tree_method': 'hist', 'seed': 1994},  # any other tree method is fin
            num_boost_round=10,
            obj=squared_log)
 ```
+
+### Customized Metric Function
+
+So after having a customized objective, we might also need a corresponding metric to monitor our model's performance. As mentioned above, the default metric for SLE is RMSLE. Similarly we define another callback like function as the new metric:
+
+```python
+def rmsle(predt: np.ndarray, dtrain: xgb.DMatrix) -> Tuple[str, float]:
+    ''' Root mean squared log error metric.'''
+    y = dtrain.get_label()
+    predt[predt < -1] = -1 + 1e-6
+    elements = np.power(np.log1p(y) - np.log1p(predt), 2)
+    return 'PyRMSLE', float(np.sqrt(np.sum(elements) / len(y)))
+```
+
+Since we are demonstrating in Python, the metric or objective needs not be a function, any callable object should suffice. Similarly to the objective function, our metric also accepts predt and dtrain as inputs, but returns the name of metric itself and a floating point value as result. After passing it into XGBoost as argument of feval parameter:
+
+```python
+xgb.train({'tree_method': 'hist', 'seed': 1994,
+           'disable_default_eval_metric': 1},
+          dtrain=dtrain,
+          num_boost_round=10,
+          obj=squared_log,
+          feval=rmsle,
+          evals=[(dtrain, 'dtrain'), (dtest, 'dtest')],
+          evals_result=results)
+```
+
+We will be able to see XGBoost printing something like:
+
+```
+[0] dtrain-PyRMSLE:1.37153  dtest-PyRMSLE:1.31487
+[1] dtrain-PyRMSLE:1.26619  dtest-PyRMSLE:1.20899
+[2] dtrain-PyRMSLE:1.17508  dtest-PyRMSLE:1.11629
+[3] dtrain-PyRMSLE:1.09836  dtest-PyRMSLE:1.03871
+[4] dtrain-PyRMSLE:1.03557  dtest-PyRMSLE:0.977186
+[5] dtrain-PyRMSLE:0.985783 dtest-PyRMSLE:0.93057
+...
+```
+
+**Sources**
+
+* https://xgboost.readthedocs.io/en/latest/tutorials/custom_metric_obj.html
+
