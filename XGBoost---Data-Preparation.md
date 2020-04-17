@@ -87,11 +87,18 @@ For more information on the technical details for how missing values are handled
 One thing you need to take into account is to convert those missing values to the sparse value expected by XGBoost, which is the value zero (```0```)
 
 ```python
-X[X == ?] = 0
+X[X == '?'] = 0
 ```
+
+### Risks in adding correlated features
+
+For many machine learning algorithms, using correlated features is not a good idea. It may sometimes make prediction less accurate, and most of the time make interpretation of the model almost impossible. GLM, for instance, assumes that the features are uncorrelated.
+
+Fortunately, decision tree algorithms (including boosted trees) are very robust to these features. Therefore we have nothing to do to manage this situation.
 
 
 
 **Source**
 
 * https://machinelearningmastery.com/data-preparation-gradient-boosting-xgboost-python/
+* https://xgboost.readthedocs.io/en/latest/R-package/discoverYourData.html
