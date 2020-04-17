@@ -36,7 +36,7 @@ def squared_log(predt: np.ndarray,
     return grad, hess
 ```
 
-In the above code snippet, squared_log is the objective function we want. It accepts a numpy array ```predt``` as model prediction, and the training DMatrix for obtaining required information, including labels and weights (not used here). This objective is then used as a callback function for XGBoost during training by passing it as an argument to ```xgb.train```:
+In the above code snippet, squared_log is the objective function we want. It accepts a numpy array ```predt``` as model prediction, and the training ```DMatrix``` for obtaining required information, including labels and weights (not used here). This objective is then used as a callback function for XGBoost during training by passing it as an argument to ```xgb.train```:
 
 ```python
 xgb.train({'tree_method': 'hist', 'seed': 1994},  # any other tree method is fine.
