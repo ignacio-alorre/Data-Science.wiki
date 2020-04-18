@@ -26,9 +26,9 @@ For common cases such as ads clickthrough log, the dataset is extremely imbalanc
 
 * If you care only about the overall performance metric (AUC) of your prediction
 
- * Balance the positive and negative weights via ```scale_pos_weight```
+  * Balance the positive and negative weights via ```scale_pos_weight```
 
- * Use AUC for evaluation
+  * Use AUC for evaluation
 
 * If you care about predicting the right probablility
 
@@ -36,6 +36,11 @@ For common cases such as ads clickthrough log, the dataset is extremely imbalanc
 
   * Set parameter max_delta_Step to a finite number (say 1) to help convergence 
 
+**[TODO]** Enrich with:
+
+https://datascience.stackexchange.com/questions/9364/hypertuning-xgboost-parameters
+
 **Sources**
 
 * https://xgboost.readthedocs.io/en/latest/tutorials/param_tuning.html
+* https://datascience.stackexchange.com/questions/9364/hypertuning-xgboost-parameters
