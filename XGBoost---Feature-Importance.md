@@ -22,8 +22,9 @@ So, before using the results coming out from the default features importance fun
 
 ### Getting the metrics in Python
 
-```pyhon
+```python
 #Available importance_types = [‘weight’, ‘gain’, ‘cover’, ‘total_gain’, ‘total_cover’]
+
 f = ‘gain’
 XGBClassifier.get_booster().get_score(importance_type= f)
 ```
