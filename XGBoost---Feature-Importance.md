@@ -28,12 +28,6 @@ f = ‘gain’
 XGBClassifier.get_booster().get_score(importance_type= f)
 ```
 
-/////
-Not sure if it provides any new information
-A comparison between feature importance calculation in scikit-learn Random Forest (or GradientBoosting) and XGBoost is provided in:
-
-https://forums.fast.ai/t/feature-importance-of-random-forest-vs-xgboost/17561/2
-/////
 
 **Sources**
 
