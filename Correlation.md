@@ -6,7 +6,7 @@
   * If two features are negatively correlated with each other, when the value of one variable increases, then the value of the other variable decreases.
   * If two features are no correlated when the value of one changes the value of the other is not impacted
 
-<img src="/ignacio-alorre/Spark/blob/master/_img/stat/stats1.png" alt="stats1" width="800"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/stat/stats1.png" alt="stats1" width="800"/>
 
 ## Let's understand how important correlation are in real world
 
