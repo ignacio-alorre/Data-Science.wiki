@@ -1,10 +1,12 @@
 ## What is Correlation?
 
-* It is a statistical measure
+* It is a statistical measure which tell us if two variables are related because they move together in some way
 * It explains how one or more variables are related to each other
   * If two features are positively correlated with each other, when the value of one variable increases, then the value of the other variable also increases.
   * If two features are negatively correlated with each other, when the value of one variable increases, then the value of the other variable decreases.
   * If two features are no correlated when the value of one changes the value of the other is not impacted
+
+<img src="/ignacio-alorre/Spark/blob/master/_img/stat/stats1.png" alt="stats1" width="800"/>
 
 ## Let's understand how important correlation are in real world
 
@@ -147,3 +149,4 @@ df.corr(‘kendall’)
 **Sources**
 * https://medium.com/fintechexplained/did-you-know-the-importance-of-finding-correlations-in-data-science-1fa3943debc2
 * https://medium.com/@luminousmen/data-science-correlation-1fbff72db6b6
+* https://towardsdatascience.com/statistical-thinking-understanding-correlation-5f7c63934699
