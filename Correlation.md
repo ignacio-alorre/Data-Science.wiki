@@ -8,11 +8,34 @@
 
 <img src="/ignacio-alorre/DataScience/blob/master/_img/stat/stats1.png" alt="stats1" width="800"/>
 
+Don't mistake the value of a correlation with the magnitude of the association between two variables. A coefficient of correlation close to 1 only signifies that the ```X``` and ```Y``` variables move in tandem: that ```Y``` can be expected to go up as ```X``` goes up, but not by how much ```Y``` goes up as ```X``` goes up. Increasing the slope of the line doesn't actually change the value of the correlation coefficient.
+
+There are different measures for correlation, since variables can be related in numerous different ways. For example in the image below we can see ```X``` and ```Y``` are correlated, but not linearly, so Pearson's coefficient between them would be near 0. For this particular scenario would be better to calculate Distance Correlation.
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/stat/stats2.png" alt="stats2" width="800"/>
+
+In the real world, measurements of variables tend to be noisy — your measurement may be a little higher or lower depending on how or when you measure it. Relationships between variables can also be confounded, meaning that there is a third, unmeasured variable that independently affects one or both of the variables you are looking at. As a result, it won’t always be easy to tell if two variables are usefully related. A **useful relationship can be masked by statistical noise**. Much of machine learning is simply clever tools to try to tease out useable correlations even when it isn’t immediately clear what those relationships are.
+
+### Low correlations can still be very meaningful 
+
+It is better to don't focus on a single coefficient, since a low coefficient, as the case described above, doesn't mean by itself that there isn't something very meaningful going on. Low correlation coefficients can be associated with very meaningful effects. If some effect has numerous different, independent causes, the correlation coefficient between the effect and each individual variable might be low, despite the causal links. 
+
+### Spurious correlations
+
+Those cases wherein two variables that have nothing to do with each other appear correlated due to random change (particularly when the samples are small). For example:
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/stat/stats3.png" alt="stats3" width="800"/>
+
+### Causation
+
+Knowing that two variables are linked in some way is not the same as knowing how they are linked. You can tell if X and Y are correlated by simply looking at the data, but there are numerous ways for X and Y to be related. X can influence Y or Y can influence X or some other variable can influence both. That said, it’s important to remember that you don’t need to know which way causality is flowing for a correlation to have predictive power.
+
+
 ## Let's understand how important correlation are in real world
 
 Below there are 10 real world  cases used to illustrate how important correlation analysis is.
 
-### Real World Use Case 1
+### Real World Scenario 1
 
 * We lend money to a company named ABC
 * In case ABC default, we buy an insurance from XYZ
@@ -21,7 +44,7 @@ Below there are 10 real world  cases used to illustrate how important correlatio
 * If would have analyse this correlation upfront we would have bought insurance from another company
 * **This concept of financial trade is known as CDS and the risk is known as WWR Correlation Risk**
 
-### Real World Use Case 2
+### Real World Scenario 2
 
 * We are trying to forecast a variable y (e.g stock price)
 * We spend huge amount of time gathering data for feature x1(company sales) and x2(company revenue)
@@ -29,43 +52,7 @@ Below there are 10 real world  cases used to illustrate how important correlatio
 * Just using one in our model is would enough
 * **Therefore it is crucial to model the correlation between the features as it can save us from wasting time**
 
-### Real World Use Case 3
-
-* During the 2007 financial crisis correlation across the global markets were extremely positive
-* Assets across the world fell down together
-
-### Real World Use Case 4
-
-* As Euro was devalued in 2012, US exporters experienced losses
-* When GDP of US was low, then Asian and European exporters suffered losses due to strong correlation between markets
- 
-### Real World Use Case 5
-
-* Oil prices were high during the Middle East uprising
-* Airline travel decreased and impacted tourism industry
-
-### Real World Use Case 6
-
-* Price of commodities such as previous metals is negatively correlated with the interest rates
-* When the interest rates increase then commodity prices decrease
-
-### Real World Use Case 7
-
-* The theory of Harry Markowitz relies around the concept of calculating correlations to model the co-movements of the assets
-* A number of correlation trading strategies (Quanto Strategy) have been invented by the traders
-
-### Real World Use Case 8
-
-* Risk management relies on the exercise of finding the covariance between the assets to model how the assets move with each other
-* A large number of hedging strategies are dependent on finding the correlations between the trade and the hedged position.
-
-### Real World Use Case 9
-
-* VaR is one of the key risk management tool that helps us find the maximum loss over a holding period for a confidence level
-* VaR can be calculated using the Delta-Normal approach
-* Delta-normal approach is also known as variance-covariance approach as it relies on finding the variance-covariance of the assets.
-
-### Real World Use Case 10
+### Real World Scenario 3
 
 * Bonds, interest rates, credit spreads, stock prices and their returns are all assumed to eventually revert back to their mean value. 
 * All of these variables are known as mean-reverting variables. 
@@ -78,6 +65,18 @@ Below there are 10 real world  cases used to illustrate how important correlatio
 * **Pearson correlation measure**
 * **Spearman rank correlation measure**
 * **Kendall correlation measure**
+
+## Multicollinearity
+
+If your dataset has perfectly positive or negative attributes then there is a high chance that the performance of the model will be impacted by a problem called “Multicollinearity”.
+
+Multicollinearity happens when **one predictor variable** in **a multiple regression model** can be **linearly predicted from the others** with a **high degree of accuracy**. This can lead to skewed or misleading results. 
+
+Luckily, **decision trees and boosted trees** algorithms are **immune to multicollinearity** by nature. When they decide to **split**, the **tree will choose only** one of the **perfectly correlated features**. However, other algorithms like **Logistic Regression** or **Linear Regression** are not immune to that problem and you should fix it before training the model.
+
+### How Can I Deal With This Problem?
+
+There are multiple ways to deal with this problem. The easiest way is to delete or eliminate one of the perfectly correlated features. Another way is to use a dimension reduction algorithm such as Principle Component Analysis (PCA).
 
 ### Pearson Correlation
 
@@ -139,14 +138,40 @@ scipy.stats.kendalltau(variable1, variable2)
 df.corr(‘kendall’)
 ```
 
-?? Things pending:
+[TODO] Things pending:
+
+* Add more code to all this, for example, that heatmap below:
+
+```ptyhon
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+train = read_csv("./train.csv")
+
+def correlation_heatmap(train):
+    correlations = train.corr()
+
+    fig, ax = plt.subplots(figsize=(10,10))
+    sns.heatmap(correlations, vmax=1.0, center=0, fmt='.2f',
+                square=True, linewidths=.5, annot=True, cbar_kws={"shrink": .70})
+    plt.show();
+    
+correlation_heatmap(train)
+```
+
+
 * spurious correlations: https://www.tylervigen.com/spurious-correlations || How to detect them?? Just knowledge domain I guess
 * p values that go along with the correlation coefficients. That is important to ascertain whether your correlations are signigcant
-
-
-
+* Correlation with categorical variables
+* https://en.wikipedia.org/wiki/Distance_correlation
+* clustering or ordering based on correlation
 
 **Sources**
 * https://medium.com/fintechexplained/did-you-know-the-importance-of-finding-correlations-in-data-science-1fa3943debc2
 * https://medium.com/@luminousmen/data-science-correlation-1fbff72db6b6
 * https://towardsdatascience.com/statistical-thinking-understanding-correlation-5f7c63934699
+* https://www.tylervigen.com/spurious-correlations
+* https://towardsdatascience.com/why-feature-correlation-matters-a-lot-847e8ba439c4
