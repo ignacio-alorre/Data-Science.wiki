@@ -85,6 +85,14 @@ In general, you should look out for:
 * Are there interesting or unexpected strong correlations between other features?
 
 
+### Five Number Summary
 
+Five Number Summary Contains following information
+
+* **Min** - Minimum value of the column
+* **First Quantile** - The 25% th data
+* **Median** - Middle Value
+* **Third Quartile** - 75% of the value
+* **Max** - maximum value
 
 
