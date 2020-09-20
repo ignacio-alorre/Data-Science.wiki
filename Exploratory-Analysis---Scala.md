@@ -1,16 +1,16 @@
-###1- How many observations do we have?
+### 1- How many observations do we have?
 
 ```scala
 df.count()
 ```
 
-###2- How many features?
+### 2- How many features?
 
 ```scala
 df.columns.length
 ```
 
-###3- What are the data types of my features? Are they Numeric or Categorical?
+### 3- What are the data types of my features? Are they Numeric or Categorical?
 	
 ```scala
 df.select("column1").show()
@@ -18,7 +18,7 @@ df.printSchema()
 df.show()
 ```
 
-###4- For Categorical features (StringType), how many possible values are there?
+### 4- For Categorical features (StringType), how many possible values are there?
 
 ```scala
 //We create a filter
@@ -32,13 +32,13 @@ val StringColumnsDF = df.select(StringColumns.map(x => col(x.name)): _*)
 StringColumnsDF.columns.map(columnName => StringColumnsDF.groupBy(columnName).agg(count("*").alias("cnt")).orderBy($"cnt".desc))
 ```
 
-###5- Do I have a target variable? 
+### 5- Do I have a target variable? 
 
 ```scala	
 df.select("targetColumn").show()
 ```
 
-###6- What are the limits of this column?
+### 6- What are the limits of this column?
 
 ```scala
  //We create a filter
@@ -55,7 +55,7 @@ val res = IntegerColumnsDF.columns.map(columnName =>  df.agg(min(columnName), ma
 val res = IntegerColumnsDF.columns.map(columnName =>  df.describe(columnName ).show(false))
 ```
 
-###7- Do I have null values in any column?
+### 7- Do I have null values in any column?
 
 This will return an array with a pair(columnName, # nulls)
 
@@ -63,7 +63,7 @@ This will return an array with a pair(columnName, # nulls)
 val NumberNulls = df.columns.map(columnName => (columnName,df.filter(df(columnName).isNull || df(columnName) === "" || df(columnName).isNaN).count))
 ```
 
-###8- Calculate the 80 percentile of the numeric columns
+### 8- Calculate the 80 percentile of the numeric columns
 
 A percentile is a measure used in statistics indicating the value below which a given percentage of observations in a group of observations fall. For example, the 80th percentile is the value (or score) below which 80% of the observations may be found.
 
@@ -85,7 +85,7 @@ val res = IntegerColumnsDF.columns.map(columnName =>
 df.stat.approxQuantile(columnName, Array(0.8), 0.1))
 ```
 	
-###9- Average and median to describe central tendency
+### 9- Average and median to describe central tendency
 
 It is necessary to point out that the median is basically the 50th percentile. So we will have:
 
@@ -101,7 +101,7 @@ val res = IntegerColumnsDF.columns.map(columnName =>  (df.agg(avg(columnName),
 df.stat.approxQuantile(columnName, Array(0.5), 0.1)).show())
 ```
 
-###10- Covariance and Correlation among features
+### 10- Covariance and Correlation among features
 
 Covariance is a measure of how two variables change with respect to each other. A positive number would mean that there is a tendency that as one variable increases, the other increases as well. A negative number would mean that as one variable increases, the other variable has a tendency to decrease. The covariance can be calculated like this:
 
@@ -139,7 +139,7 @@ In statistics, the correlation coefficient r measures the strength and direction
   * +0.70. A strong uphill (positive) linear relationship
   * Exactly +1. A perfect uphill (positive) linear relationship. For example the correlation of a variable with itself will always return +1.
 	
-###11- Cross Tabulation (Contingency Table)
+### 11- Cross Tabulation (Contingency Table)
 
 Cross Tabulation provides a table of the frequency distribution for a set of variables. Cross-tabulation is a powerful tool in statistics that is used to observe the statistical significance (or independence) of variables. In Spark 1.4, users will be able to cross-tabulate two columns of a DataFrame in order to obtain the counts of the different pairs that are observed in those columns. Here is an example on how to use crosstab to obtain the contingency table.
 
@@ -218,7 +218,7 @@ modelDelay .stat.crosstab("model", "status").show()
 ```
 
 
-###12- Frequent Items
+### 12- Frequent Items
 
 Figuring out which items are frequent in each column can be very useful to understand a dataset.
 The second parameter indicates the limit. For example 0.6 means values which appear over the 
