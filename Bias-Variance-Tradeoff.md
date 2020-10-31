@@ -50,7 +50,7 @@ Let's assume that the variable we are trying to predict is *Y* and features of t
         
 Where *e* is the error term and it’s normally distributed with a mean of 0. The Err(x) can be further decomposed as:
 
-![Bias-Variance-Error](https://github.com/ignacio-alorre/ML_Concepts/blob/master/images/EquationBiasVarian.jpg)
+![Bias-Variance-Error](https://github.com/ignacio-alorre/Data-Science/blob/master/_img/concepts/EquationBiasVarian.jpg)
 
 
 Irreducible error is the error that can’t be reduced by creating good models. It is a measure of the amount of noise in our data. Here it is important to understand that no matter how good we make our model, our data will have certain amount of noise or irreducible error that can not be removed.
@@ -65,7 +65,7 @@ In the above diagram, center of the target is a model that perfectly predicts co
 
 * **Overfitting**: It happens when the model is very complex and captures the noise along with the underlying pattern in data. It happens when we train our model over noisy dataset. These models have **low bias and high variance**.
 
-![OverfittingUnderfitting](https://github.com/ignacio-alorre/ML_Concepts/blob/master/images/differentfittingmodels.png)
+![OverfittingUnderfitting](https://github.com/ignacio-alorre/Data-Science/blob/master/_img/concepts/differentfittingmodels.png)
 
 ## Why is Bias Variance Tradeoff?
 
@@ -81,7 +81,7 @@ So we need to find the right/good balance without overfitting and underfitting t
 
 To build a good model, we need to find a good balance between bias and variance such that it minimizes the total error.
 
-![OptimalVarianceBias](https://github.com/ignacio-alorre/ML_Concepts/blob/master/images/OptimalBalanceVarianceBias.png)
+![OptimalVarianceBias](https://github.com/ignacio-alorre/Data-Science/blob/master/_img/concepts/OptimalBalanceVarianceBias.png)
 
 ### Sources:
 
