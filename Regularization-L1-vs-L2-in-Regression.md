@@ -1,4 +1,3 @@
-# Regularization L1 vs L2 in Regression
 
 Regularization is the process of making the prediction function fit the training data a little bit worse, in the hope that it generalises new data better. In regression it is possible to use one of these two regularization techniques:
 
