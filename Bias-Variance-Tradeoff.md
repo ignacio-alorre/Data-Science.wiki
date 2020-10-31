@@ -57,7 +57,7 @@ Irreducible error is the error that can’t be reduced by creating good models. 
 
 **Bias and variance using bulls-eye diagram**
 
-![Bias-Variance-Diagram](https://github.com/ignacio-alorre/ML_Concepts/blob/master/images/EquationBiasVarian.jpg)
+![Bias-Variance-Diagram](https://github.com/ignacio-alorre/Data-Science/blob/master/_img/concepts/EquationBiasVarian.jpg)
 
 In the above diagram, center of the target is a model that perfectly predicts correct values. As we move away from the bulls-eye our predictions become get worse and worse. 
 
