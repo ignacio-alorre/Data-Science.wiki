@@ -11,7 +11,7 @@ The key difference between these two is the penalty term.
 Lasso (Least Absolute Shrinkage and Selection Operator) regression adds the “absolute value of magnitude” of coefficient as 
 penalty term to the loss function.
 
-![CostFunctionLasso](https://github.com/ignacio-alorre/Data-Science/tree/master/_img/concepts/CostFunctionLasso.png)
+![CostFunctionLasso](https://github.com/ignacio-alorre/Data-Science/blob/master/_img/concepts/CostFunctionLasso.png)
 
 Limits of Lambda:
   * If lambda = 0 then there is no regularization.
@@ -25,7 +25,7 @@ One of the things that Ridge can’t be used is variable selection since it reta
 Ridge regression adds “squared magnitude” of coefficient as penalty term to the loss function. Here the highlighted part 
 represents L2 regularization element.
 
-![CostFunctionRidge](https://github.com/ignacio-alorre/Data-Science/tree/master/_img/concepts/CostFunctionRidge.png)
+![CostFunctionRidge](https://github.com/ignacio-alorre/Data-Science/blob/master/_img/concepts/CostFunctionRidge.png)
 
 Limits of Lambda:
   * If lambda = 0 then there is no regularization.
