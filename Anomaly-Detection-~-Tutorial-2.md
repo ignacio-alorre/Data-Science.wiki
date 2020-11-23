@@ -62,7 +62,11 @@ Features of PyOD
 * It is an efficient unsupervised method which assumes the feature independence and calculates the outlier score by building histograms
 * It is much faster than multivariate approaches, but at the cost of less precision
 
-### Local 
+### Local Correlation Integral (LOCI)
+
+* LOCI is very effective for detecting outliers and groups of outliers. It provides a LOCI plot for each point which summarizes a lot of the information about the data in the area around the point, determining clusters, micro-clusters, their diameters and their inter-cluster distances
+* None of the existing outlier-detection methods can match this features because
+
 
 
 
