@@ -38,11 +38,27 @@ Principal component analysis is a technique for feature extraction — so it **c
 
 ## Implementation of PCA in Python
 
+For a given dataset we will:
+
+* Pre-processing features with [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html). This will standardize features by removing the mean and scaling to unit variance. The standard score of a sample x is calculated as:
+
+```
+z = (x - u) / s
+```
+
+Where ```u``` is the **mean** of the training samples or zero if ```with_mean=False```, and ```s``` is the **standard deviation** of the training samples or one if ```with_std=False```.
+
+Centering and scaling happen independently on each feature by computing the relevant statistics on the samples in the training set. Standardization of a dataset is a common requirement for many machine learning estimators: they might behave badly if the individual features do not more or less look like standard normally distributed data.
+
 ```python
 # importing required libraries 
 import numpy as np 
 import matplotlib.pyplot as plt 
 import pandas as pd 
+
+from sklearn.model_selection import train_test_split 
+from sklearn.preprocessing import StandardScaler 
+from sklearn.decomposition import PCA 
 
 # importing or loading the dataset 
 dataset = pd.read_csv('wines.csv') 
@@ -51,23 +67,28 @@ dataset = pd.read_csv('wines.csv')
 X = dataset.iloc[:, 0:13].values 
 y = dataset.iloc[:, 13].values 
 
-# Splitting the X and Y into the 
-# Training set and Testing set 
-from sklearn.model_selection import train_test_split 
-  
+# Splitting the X and Y into the Training set and Testing set 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, random_state = 0) 
+```
+Original values of ```X_train``` (11 features):
 
-# performing preprocessing part 
-from sklearn.preprocessing import StandardScaler 
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp1.png" alt="pca1" width="300"/>
+
+```python
+# Preprocessing part using StandarScaler 
 sc = StandardScaler() 
   
 X_train = sc.fit_transform(X_train) 
 X_test = sc.transform(X_test)
+```
 
-# Applying PCA function on training 
-# and testing set of X component 
-from sklearn.decomposition import PCA 
-  
+Values of ```X_train``` after applying the ```StandarScaler``` (11 features standarized):
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp2.png" alt="pca2" width="300"/>
+
+
+```python
+# Applying PCA function on training and testing set of X component 
 pca = PCA(n_components = 2) 
   
 X_train = pca.fit_transform(X_train) 
@@ -76,7 +97,19 @@ X_test = pca.transform(X_test)
 explained_variance = pca.explained_variance_ratio_
 ```
 
-[More detailed...](https://www.geeksforgeeks.org/principal-component-analysis-with-python/)
+Values of ```X_train``` after reducing the original the ```StandarScaler``` (2 features):
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp3.png" alt="pca3" width="300"/>
+
+
+<details>
+  <summary>Continuation with a Use Case</summary>
+  
+  Meter aqui algo
+
+</details>
+
+[PCA Template]()
 
 ## Why does PCA work?
 
