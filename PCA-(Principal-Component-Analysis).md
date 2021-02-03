@@ -9,13 +9,13 @@ This process is called **dimensionality reduction**. There are many ways to achi
 * Feature Elimination
 * Feature Extraction
 
-**<u>Feature Elimination</u>**
+### <u>Feature Elimination</u>
 Consist on reducing the feature space by eliminating features. 
 
 * **Advantages**: Simplicity and maintaining interpretability of your variables.
 * **Disadvantages**: You will gain no information from those variables you've dropped.
 
-**<u>Feature Extraction</u>**
+### <u>Feature Extraction</u>
 Say we have 10 independent variables. In feature extraction, we create ten "new" independent variables, where each "new" independent variable is a combination of each of the ten "old" independent variables. However we create these new independent variables in a specific way and order these new variables by how well they predict our dependent variables.
 
 Next step would be to start reducing the dimension of the feature space. We will keep as many of the new independent variables as we want, but we drop the "least important ones". Because we ordered the new variables by how well they predict our dependent variable, so we will know which variable is the most important and the least important. However, since these new independent variables are combinations of our old ones, we are still keeping the most valuable parts of our original 10 variables.
