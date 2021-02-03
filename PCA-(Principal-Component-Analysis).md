@@ -62,7 +62,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, rando
 ```
 Original values of ```X_train``` (11 features):
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp1.png" alt="pca1" width="300"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp1.png" alt="pca1" width="500"/><br>
 
 
 **<u>2- Pre-processing features with [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html)<u>**<br>
@@ -87,7 +87,7 @@ X_test = sc.transform(X_test)
 
 Values of ```X_train``` after applying the ```StandarScaler``` (13 features standarized):
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp2.png" alt="pca2" width="300"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp2.png" alt="pca2" width="500"/><br>
 
 **<u>3- Applying PCA algorithm</u>**<br>
 
@@ -105,7 +105,7 @@ explained_variance = pca.explained_variance_ratio_
 
 Values of ```X_train``` after reducing the original the ```StandarScaler``` (2 features):
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp3.png" alt="pca3" width="300"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp3.png" alt="pca3" width="200"/><br>
 
 
 <details>
@@ -132,7 +132,7 @@ cm = confusion_matrix(y_test, y_pred)
 pd.DataFrame(cm)
 ```
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp6.png" alt="pca6" width="300"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp6.png" alt="pca6" width="200"/><br>
 
 **<u>6- Scatter Plot of the Classifier (Train and Test Datasets)</u>**<br>
 
@@ -171,7 +171,7 @@ Output for the ```Training Dataset```
 scatter_plot_distribution(X_train, y_train, 'Logistic Regression (Training set)')
 ```
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp4.png" alt="pca4" width="300"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp4.png" alt="pca4" width="500"/><br>
 
 
 Output for the ```Testing Dataset```
@@ -180,7 +180,7 @@ Output for the ```Testing Dataset```
 scatter_plot_distribution(X_test, y_test, 'Logistic Regression (Test set)')
 ```
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp5.png" alt="pca5" width="300"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp5.png" alt="pca5" width="500"/><br>
 
 </details>
 
