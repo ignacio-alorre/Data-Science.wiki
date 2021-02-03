@@ -38,17 +38,7 @@ Principal component analysis is a technique for feature extraction — so it **c
 
 ## Implementation of PCA in Python
 
-For a given dataset we will:
-
-* Pre-processing features with [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html). This will standardize features by removing the mean and scaling to unit variance. The standard score of a sample x is calculated as:
-
-```
-z = (x - u) / s
-```
-
-Where ```u``` is the **mean** of the training samples or zero if ```with_mean=False```, and ```s``` is the **standard deviation** of the training samples or one if ```with_std=False```.
-
-Centering and scaling happen independently on each feature by computing the relevant statistics on the samples in the training set. Standardization of a dataset is a common requirement for many machine learning estimators: they might behave badly if the individual features do not more or less look like standard normally distributed data.
+**<u>1- Imports and generating Test/Train datasets</u>**<br>
 
 ```python
 # importing required libraries 
@@ -72,7 +62,20 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, rando
 ```
 Original values of ```X_train``` (11 features):
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp1.png" alt="pca1" width="300"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp1.png" alt="pca1" width="300"/><br>
+
+
+**<u>2- Pre-processing features with [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html)<u>**<br>
+
+This will standardize features by removing the mean and scaling to unit variance. The standard score of a sample x is calculated as:
+
+```
+z = (x - u) / s
+```
+
+Where ```u``` is the **mean** of the training samples or zero if ```with_mean=False```, and ```s``` is the **standard deviation** of the training samples or one if ```with_std=False```.
+
+Centering and scaling happen independently on each feature by computing the relevant statistics on the samples in the training set. Standardization of a dataset is a common requirement for many machine learning estimators: they might behave badly if the individual features do not more or less look like standard normally distributed data.
 
 ```python
 # Preprocessing part using StandarScaler 
@@ -82,10 +85,13 @@ X_train = sc.fit_transform(X_train)
 X_test = sc.transform(X_test)
 ```
 
-Values of ```X_train``` after applying the ```StandarScaler``` (11 features standarized):
+Values of ```X_train``` after applying the ```StandarScaler``` (13 features standarized):
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp2.png" alt="pca2" width="300"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp2.png" alt="pca2" width="300"/><br>
 
+**<u>3- Applying PCA algorithm</u>**<br>
+
+Reducing the number of features of the Training and Testing dataset to 2 
 
 ```python
 # Applying PCA function on training and testing set of X component 
@@ -99,17 +105,86 @@ explained_variance = pca.explained_variance_ratio_
 
 Values of ```X_train``` after reducing the original the ```StandarScaler``` (2 features):
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp3.png" alt="pca3" width="300"/>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp3.png" alt="pca3" width="300"/><br>
 
 
 <details>
   <summary>Continuation with a Use Case</summary>
+
+**<u>4- Fitting Logistic Regression To the training set</u>**<br>
+
+```python
+# Fitting Logistic Regression To the training set 
+from sklearn.linear_model import LogisticRegression   
   
-  Meter aqui algo
+classifier = LogisticRegression(random_state = 0) 
+classifier.fit(X_train, y_train)
+```
+  
+**<u>5- Fitting Logistic Regression To the training set</u>**<br>
+
+```python
+# Predicting the test set result using predict function under LogisticRegression  
+y_pred = classifier.predict(X_test) 
+
+# making confusion matrix between test set of Y and predicted value. 
+cm = confusion_matrix(y_test, y_pred)
+pd.DataFrame(cm)
+```
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp6.png" alt="pca6" width="300"/><br>
+
+**<u>6- Scatter Plot of the Classifier (Train and Test Datasets)</u>**<br>
+
+```python
+# Scatter plot with the observations classified
+def scatter_plot_distribution(X_set, y_set, ptitle):
+    
+    X1, X2 = np.meshgrid(np.arange(start = X_set[:, 0].min() - 1, 
+                         stop = X_set[:, 0].max() + 1, step = 0.01), 
+                         np.arange(start = X_set[:, 1].min() - 1, 
+                         stop = X_set[:, 1].max() + 1, step = 0.01)) 
+
+    plt.contourf(X1, X2, classifier.predict(np.array([X1.ravel(), 
+                 X2.ravel()]).T).reshape(X1.shape), alpha = 0.75, 
+                 cmap = ListedColormap(('yellow', 'white', 'aquamarine'))) 
+
+    plt.xlim(X1.min(), X1.max()) 
+    plt.ylim(X2.min(), X2.max()) 
+
+    for i, j in enumerate(np.unique(y_set)): 
+        plt.scatter(X_set[y_set == j, 0], X_set[y_set == j, 1], 
+                    c = ListedColormap(('red', 'green', 'blue'))(i), label = j) 
+    
+    plt.title(ptitle)
+    plt.xlabel('PC1') # for Xlabel 
+    plt.ylabel('PC2') # for Ylabel 
+    plt.legend() # to show legend 
+
+    # show scatter plot 
+    plt.show() 
+```
+
+Output for the ```Training Dataset```
+
+```python
+scatter_plot_distribution(X_train, y_train, 'Logistic Regression (Training set)')
+```
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp4.png" alt="pca4" width="300"/><br>
+
+
+Output for the ```Testing Dataset```
+
+```python
+scatter_plot_distribution(X_test, y_test, 'Logistic Regression (Test set)')
+```
+
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp5.png" alt="pca5" width="300"/><br>
 
 </details>
 
-[PCA Template]()
+[PCA Template](https://github.com/ignacio-alorre/Data-Science/blob/master/Templates/PCA.py)
 
 ## Why does PCA work?
 
