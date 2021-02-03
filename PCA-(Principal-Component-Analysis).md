@@ -87,7 +87,7 @@ X_test = sc.transform(X_test)
 
 Values of ```X_train``` after applying the ```StandarScaler``` (13 features standarized):
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp2.png" alt="pca2" width="500"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp2.png" alt="pca2" width="700"/><br>
 
 **<u>3- Applying PCA algorithm</u>**<br>
 
@@ -132,7 +132,7 @@ cm = confusion_matrix(y_test, y_pred)
 pd.DataFrame(cm)
 ```
 
-<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp6.png" alt="pca6" width="200"/><br>
+<img src="/ignacio-alorre/DataScience/blob/master/_img/pca/pca_outp6.png" alt="pca6" width="150"/><br>
 
 **<u>6- Scatter Plot of the Classifier (Train and Test Datasets)</u>**<br>
 
