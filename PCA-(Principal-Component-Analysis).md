@@ -1,8 +1,8 @@
 ## What is PCA?
 
-Is an unsupervised linear dimensionality reduction algorithm to find a more meaningful basis or coordinate system for our data and works based on covariance matrix to find the strongest features if your samples
+Is an **unsupervised linear dimensionality reduction algorithm** to find a more meaningful basis or coordinate system for our data and works based on covariance matrix to find the strongest features in your samples
 
-When you have so many variables in a dataset you are in danger of overfitting your model to your data. So it is required to collect all the variables and focus only on a few of them which may be the most relevant. By reducing the dimension of your feature space, you have fewer relationships betweem variables to consider and you are less likely to overfit your model.
+When you have so many variables in a dataset you are in danger of overfitting your model to your training data. It is better to focus only on a few of them which may be the most relevant. By reducing the dimension of your feature space, you have fewer relationships between variables to consider and you are less likely to overfit your model.
 
 This process is called **dimensionality reduction**. There are many ways to achieve dimensionality reduction, but most of these techniques fall into one of the two classes:
 
